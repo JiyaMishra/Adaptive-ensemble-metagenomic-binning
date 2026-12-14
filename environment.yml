@@ -1,0 +1,20 @@
+name: adaptive-binning
+channels: [conda-forge, bioconda, defaults]
+dependencies:
+  - python=3.13
+  - numpy=2.5.3
+  - pandas=3.0.5
+  - scipy=1.18.1
+  - scikit-learn=1.9.1
+  - pyyaml=6.0.3
+  - pytest=9.1.1
+  - snakemake>=8
+  # external tools: pin the exact versions you actually ran, then record them in results/*/run_*.json
+  - metabat2
+  - maxbin2
+  - vamb
+  - checkm2
+  - drep
+  - pip
+  - pip:
+      - shap==0.54.1

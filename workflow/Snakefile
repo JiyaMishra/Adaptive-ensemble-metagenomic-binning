@@ -1,0 +1,44 @@
+# Snakemake workflow. Dry-run:  snakemake -n --configfile configs/default.yaml
+# Real-data stages (QC, assembly, mapping, binners, CheckM2) need the external tools from environment.yml.
+configfile: "configs/default.yaml"
+
+DATASET = config.get("dataset", "demo")
+SEED = config["random_seed"]
+
+rule all:
+    input:
+        f"results/ensemble/{DATASET}/audit.json",
+        f"results/ablation/{DATASET}/ablation_summary_f1.csv",
+        f"results/ensemble/{DATASET}/weights.csv",
+
+rule simulate:                      # demo/test data with known ground truth
+    output: f"data/simulated/{DATASET}.csv"
+    shell: f"python -m src.cli simulate --out {{output}} --seed {SEED}"
+
+rule audit:                         # score + refine + stage-by-stage accounting (fails on any invariant break)
+    input: "data/simulated/{ds}.csv"
+    output: "results/ensemble/{ds}/audit.json", "results/ensemble/{ds}/decisions.csv"
+    shell: "python -m src.cli --config configs/default.yaml audit --assignments {input} --out results/ensemble/{wildcards.ds} --strategy adaptive_refinement"
+
+rule weights:                       # E1-E5 weight experiments (validation genomes only)
+    input: "data/simulated/{ds}.csv"
+    output: "results/ensemble/{ds}/weights.csv"
+    shell: "python -m src.cli --config configs/default.yaml weights --data {input} --out {output}"
+
+rule ablation:                      # A0-A6 over several seeds, paired stats vs A1
+    input: "data/simulated/{ds}.csv"
+    output: "results/ablation/{ds}/ablation_summary_f1.csv"
+    shell: "python -m src.cli --config configs/ablation.yaml ablation --data {input} --out results/ablation/{wildcards.ds}"
+
+# --- real-data quality assessment (run where tools are installed) ---
+rule checkm2:
+    input: "results/bins/{ds}"
+    output: "results/quality/{ds}/checkm2/quality_report.tsv"
+    threads: 8
+    shell: "checkm2 predict --threads {threads} -x fa --input {input} --output-directory results/quality/{wildcards.ds}/checkm2"
+
+rule gunc:
+    input: "results/bins/{ds}"
+    output: directory("results/quality/{ds}/gunc")
+    threads: 8
+    shell: "gunc run --input_dir {input} --out_dir {output} --threads {threads}"

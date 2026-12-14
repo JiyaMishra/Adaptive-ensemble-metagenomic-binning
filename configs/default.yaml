@@ -1,0 +1,13 @@
+# Default configuration. Values are starting points, NOT validated final settings:
+# weights/thresholds must be selected on validation data (see configs/ablation.yaml).
+project:
+  name: adaptive_binning_ensemble
+  version: 0.2.0
+tools: [metabat_bin, maxbin_bin, vamb_bin]
+tau: 0.5                    # min Jaccard for two bins to count as the same genome
+weights:                    # original implementation; compared against E2-E5 in `cli weights`
+  agreement: 0.50
+  biological: 0.35
+  coverage: 0.15
+random_seed: 42
+seeds: [42, 43, 44]

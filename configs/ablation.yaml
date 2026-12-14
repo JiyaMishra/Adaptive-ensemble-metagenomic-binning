@@ -1,0 +1,6 @@
+# Ablation A0-A6; each is implemented in src/evaluation/benchmarking.py
+tools: [metabat_bin, maxbin_bin, vamb_bin]
+tau: 0.5
+weights: {agreement: 0.50, biological: 0.35, coverage: 0.15}
+random_seed: 42
+seeds: [42, 43, 44, 45, 46, 47]

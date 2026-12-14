@@ -32,3 +32,12 @@ data/
 !data/processed/
 !data/processed/ERR13958310/
 !data/processed/ERR13958310/depth.txt
+
+# generated results / simulated data
+results/ensemble/
+results/ablation/
+results/benchmarks/
+data/simulated/
+.snakemake/
+__pycache__/
+.pytest_cache/
