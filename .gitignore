@@ -36,7 +36,6 @@ data/
 # generated results / simulated data
 results/ensemble/
 results/ablation/
-results/benchmarks/
 data/simulated/
 .snakemake/
 __pycache__/

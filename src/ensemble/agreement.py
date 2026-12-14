@@ -22,8 +22,19 @@ from .harmonization import DEFAULT_TOOLS
 CATEGORIES = ("unanimous", "majority", "disagreement", "single", "none")
 
 
-def pair_jaccard(df: pd.DataFrame, tool_a: str, tool_b: str) -> pd.Series:
-    """Jaccard of the bins containing each contig; NaN where either is unassigned."""
+OVERLAPS = ("jaccard", "containment")
+
+
+def _overlap(inter, size_a, size_b, overlap: str):
+    if overlap == "jaccard":
+        return inter / (size_a + size_b - inter)
+    if overlap == "containment":  # |a∩b| / min(|a|,|b|): robust to over-splitting and merging
+        return inter / np.minimum(size_a, size_b)
+    raise ValueError(f"overlap must be one of {OVERLAPS}")
+
+
+def pair_jaccard(df: pd.DataFrame, tool_a: str, tool_b: str, overlap: str = "jaccard") -> pd.Series:
+    """Bin overlap (Jaccard by default) of the bins containing each contig; NaN where either is unassigned."""
     sub = df[[tool_a, tool_b]].dropna()
     result = pd.Series(np.nan, index=df.index, dtype=float)
     if sub.empty:
@@ -33,12 +44,12 @@ def pair_jaccard(df: pd.DataFrame, tool_a: str, tool_b: str) -> pd.Series:
     size_a = sub[tool_a].map(df[tool_a].value_counts())
     size_b = sub[tool_b].map(df[tool_b].value_counts())
     inter = sub.groupby([tool_a, tool_b])[tool_a].transform("size")
-    result.loc[sub.index] = (inter / (size_a + size_b - inter)).astype(float)
+    result.loc[sub.index] = _overlap(inter, size_a, size_b, overlap).astype(float)
     return result
 
 
 def agreement_table(
-    df: pd.DataFrame, tools: Sequence[str] = DEFAULT_TOOLS, tau: float = 0.5
+    df: pd.DataFrame, tools: Sequence[str] = DEFAULT_TOOLS, tau: float = 0.5, overlap: str = "jaccard"
 ) -> pd.DataFrame:
     """Per-contig agreement score, category and counts.
 
@@ -48,7 +59,7 @@ def agreement_table(
     if not 0.0 < tau <= 1.0:
         raise ValueError("tau must be in (0, 1]")
     pair_scores = {
-        (a, b): pair_jaccard(df, a, b) for a, b in combinations(tools, 2)
+        (a, b): pair_jaccard(df, a, b, overlap) for a, b in combinations(tools, 2)
     }
     n_assigned = df[list(tools)].notna().sum(axis=1)
     if pair_scores:
@@ -86,7 +97,7 @@ def agreement_table(
 
 
 def consensus_clusters(
-    df: pd.DataFrame, tools: Sequence[str] = DEFAULT_TOOLS, tau: float = 0.5
+    df: pd.DataFrame, tools: Sequence[str] = DEFAULT_TOOLS, tau: float = 0.5, overlap: str = "jaccard"
 ) -> dict[tuple[str, str], str]:
     """Map every (tool, bin) to a consensus cluster id.
 
@@ -118,7 +129,7 @@ def consensus_clusters(
         size_a = df[a].value_counts()
         size_b = df[b].value_counts()
         for (ba, bb), inter in counts.items():
-            if inter / (size_a[ba] + size_b[bb] - inter) >= tau:
+            if _overlap(inter, size_a[ba], size_b[bb], overlap) >= tau:
                 union((a, ba), (b, bb))
     roots = sorted({find(n) for n in parent})
     names = {r: f"C{i:05d}" for i, r in enumerate(roots)}
