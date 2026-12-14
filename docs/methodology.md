@@ -47,8 +47,21 @@ to A4 by construction) · A6 + adaptive weights.
 
 ## Honest status
 
-The code implements and tests the roadmap. **No claim that the method beats DAS Tool /
-metaWRAP / Binette has been established**: those baselines are not yet run, and the only
-benchmark executed so far is the synthetic generator (`evaluation/simulate.py`), where S3
-trades recall for precision and does *not* beat plain majority consensus on F1. Real
-benchmarking (CAMI, mock communities, ERR13958310) is the next step.
+Implemented and tested (113 tests). Benchmarked **only on simulated data** (`scripts/run_benchmark_suite.py`,
+4 scenarios × 10 replicates, full tables in `results/benchmarks/REPORT.md`). What those runs show:
+
+* Consensus of the three binners beats every single binner in every scenario (paired Wilcoxon, p ≤ 0.014).
+* **Tuning the overlap threshold/measure on validation genomes (A1b) is the best method tested**: F1 +0.030
+  (medium, p = 0.002) and +0.012 (one weak tool, p = 0.002) over plain majority consensus, and 3.7 vs 0.7
+  high-quality MAGs in the medium scenario; no gain in hard (p = 0.375).
+* Confidence-guided refinement (S3) gives the highest *precision* (0.99+ medium) but loses recall, so F1 is
+  lower than consensus (−0.01 to −0.31). Even tuned (A7) it does not beat consensus on F1. Validation always
+  picked the lowest accept score tried (0.1), i.e. the gating is not helping F1 here.
+* Bounded adaptive weights (A6) did not help and hurt in the hard scenario (−0.41 vs A1). Per the roadmap's own
+  rule, drop it from the main contribution unless real data show otherwise.
+* The SHAP explanations passed the deletion faithfulness test in every run; the confidence model's AUROC is
+  similar to the raw confidence score, so it adds explanation, not accuracy.
+
+Not done: DAS Tool / metaWRAP / Binette baselines, CAMI / mock-community / ERR13958310 benchmarks, CheckM2/GUNC
+scoring. They need datasets and tools that cannot be downloaded from this workspace; `workflow/Snakefile`
+has the CheckM2/GUNC rules ready.

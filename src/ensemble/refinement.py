@@ -33,6 +33,7 @@ STRATEGIES = ("consensus", "confidence_guided", "adaptive_refinement")
 @dataclass(frozen=True)
 class RefinementParams:
     tau: float = 0.5
+    overlap: str = "jaccard"
     vote_weight: float = 0.6          # weight of vote share in candidate score
     accept_score: float = 0.5         # minimum candidate score
     min_bio: float = 0.3              # minimum biological fit when a profile exists
@@ -40,8 +41,8 @@ class RefinementParams:
     min_profile_size: int = MIN_BIN_SIZE
 
 
-def _cluster_columns(df, tools, tau):
-    cmap = consensus_clusters(df, tools, tau)
+def _cluster_columns(df, tools, tau, overlap="jaccard"):
+    cmap = consensus_clusters(df, tools, tau, overlap)
     cols = {}
     for t in tools:
         cols[t] = pd.Series(
@@ -112,7 +113,7 @@ def refine(
     if len(df) != len(scores) or len(df) != len(tiers):
         raise ValueError("df, scores and tiers must have the same length")
     tiers = pd.Series(np.asarray(tiers, dtype=object), index=df.index)
-    clusters, _ = _cluster_columns(df, tools, params.tau)
+    clusters, _ = _cluster_columns(df, tools, params.tau, params.overlap)
 
     baseline = _vote_baseline(clusters, tools, None)
     final = baseline.copy()

@@ -24,6 +24,45 @@ from ..explainability.shap_analysis import faithfulness, shap_values
 from ..resource_manager.routing import ResourceMonitor
 from .metrics import assignment_metrics, contig_correct
 
+TUNE_GRID = {"tau": (0.2, 0.35, 0.5), "overlap": ("jaccard", "containment"), "accept_score": (0.1, 0.2, 0.3, 0.4, 0.5)}
+
+
+def tune_on_validation(df, tools, va_idx, weights, reliability, base_params: RefinementParams, target_precision=0.9):
+    """Pick (tau, overlap) for consensus and (tau, overlap, accept_score) for S3 by
+    validation-genome F1. Returns (best_consensus_params, best_s3_params, best_th_by_key).
+    Only validation rows are scored; test genomes are never touched."""
+    from dataclasses import replace
+    length, genome = df["length"], df["genome"]
+    va = df.iloc[va_idx].reset_index(drop=True)
+
+    def val_f1(labels):
+        m = assignment_metrics(labels.iloc[va_idx].reset_index(drop=True), va["genome"], va["length"])
+        return m["f1"] if np.isfinite(m["f1"]) else -1.0
+
+    best_c, best_s = (-2, None), (-2, None)
+    for tau in TUNE_GRID["tau"]:
+        for ov in TUNE_GRID["overlap"]:
+            comp = score_table(df, weights, tools, tau, ov)
+            p0 = replace(base_params, tau=tau, overlap=ov)
+            cons = refine(df, comp, ["MEDIUM"] * len(df), "consensus", tools, None, p0)
+            f = val_f1(cons["final_cluster"])
+            if f > best_c[0]:
+                best_c = (f, p0)
+            ok = contig_correct(cons["final_cluster"], genome, length)
+            vok = ok.iloc[va_idx].notna().to_numpy()
+            yv = ok.iloc[va_idx].to_numpy()[vok]
+            sc = comp["confidence"].iloc[va_idx].to_numpy()[vok]
+            th = supervised_thresholds(sc, yv, target_precision) if len(yv) and len(np.unique(yv)) > 1 \
+                else quantile_thresholds(comp["confidence"])
+            tiers = assign_tiers(comp["confidence"], th)
+            for acc in TUNE_GRID["accept_score"]:
+                p1 = replace(p0, accept_score=acc)
+                f = val_f1(refine(df, comp, tiers, "adaptive_refinement", tools, reliability, p1)["final_cluster"])
+                if f > best_s[0]:
+                    best_s = (f, p1)
+    return best_c[1], best_s[1]
+
+
 ABLATIONS = {
     "A1_majority_consensus": "consensus",
     "A2_consensus_plus_confidence": "confidence_guided",
@@ -31,6 +70,8 @@ ABLATIONS = {
     "A4_refinement_calibrated_reliability": "adaptive_refinement",
     "A5_full_plus_explainability": "adaptive_refinement",
     "A6_full_plus_adaptive_weights": "adaptive_refinement",
+    "A1b_consensus_tuned_on_validation": "consensus",
+    "A7_refinement_tuned_on_validation": "adaptive_refinement",
 }
 
 
@@ -122,6 +163,21 @@ def run_ablation(
     out6, mon6 = run("A6", "adaptive_refinement", reliability, comp6, th_sup)
     record("A6_full_plus_adaptive_weights", out6["final_cluster"], mon6,
            {"w_agreement": w_adapt.agreement, "w_biological": w_adapt.biological, "w_coverage": w_adapt.coverage})
+    # A1b / A7: hyper-parameters (tau, overlap measure, accept score) tuned on VALIDATION genomes
+    with ResourceMonitor() as mon7:
+        p_cons, p_s3 = tune_on_validation(df, tools, va, weights, reliability, params)
+        comp_c = score_table(df, weights, tools, p_cons.tau, p_cons.overlap)
+        outc = refine(df, comp_c, ["MEDIUM"] * len(df), "consensus", tools, None, p_cons)
+        comp_s = score_table(df, weights, tools, p_s3.tau, p_s3.overlap)
+        okc = contig_correct(outc["final_cluster"], df["genome"], length)
+        vok = okc.iloc[va].notna().to_numpy()
+        th_s = supervised_thresholds(comp_s["confidence"].iloc[va].to_numpy()[vok], okc.iloc[va].to_numpy()[vok], target_precision) \
+            if vok.any() and len(np.unique(okc.iloc[va].to_numpy()[vok])) > 1 else quantile_thresholds(comp_s["confidence"])
+        out7 = refine(df, comp_s, assign_tiers(comp_s["confidence"], th_s), "adaptive_refinement", tools, reliability, p_s3)
+    record("A1b_consensus_tuned_on_validation", outc["final_cluster"], mon7,
+           {"tuned_tau": p_cons.tau, "tuned_overlap": p_cons.overlap})
+    record("A7_refinement_tuned_on_validation", out7["final_cluster"], mon7,
+           {"tuned_tau": p_s3.tau, "tuned_overlap": p_s3.overlap, "tuned_accept_score": p_s3.accept_score})
     res = pd.DataFrame(rows)
     res.attrs["fit_runtime_seconds"] = mon_fit.runtime_seconds
     return res

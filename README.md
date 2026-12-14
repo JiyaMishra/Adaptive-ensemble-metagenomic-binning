@@ -13,5 +13,4 @@ pip install -r requirements.txt && pytest -q
 snakemake -s workflow/Snakefile --cores 2
 ```
 
-Status: implemented and tested on synthetic data; **not yet benchmarked against DAS Tool / metaWRAP / Binette
-on real or CAMI data** — see `docs/methodology.md` ("Honest status").
+Status: implemented and tested; benchmarked on simulated data only (see `results/benchmarks/REPORT.md`) — not yet against DAS Tool / metaWRAP / Binette on real or CAMI data. See `docs/methodology.md`.

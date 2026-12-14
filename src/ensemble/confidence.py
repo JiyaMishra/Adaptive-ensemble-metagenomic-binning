@@ -114,13 +114,14 @@ def score_table(
     weights: ConfidenceWeights = ConfidenceWeights(),
     tools: Sequence[str] = DEFAULT_TOOLS,
     tau: float = 0.5,
+    overlap: str = "jaccard",
     single_tool_agreement: float = 0.35,
     features: Sequence[str] = BIO_FEATURES,
 ) -> pd.DataFrame:
     """Component scores A, B, V and confidence for every contig."""
     if not 0.0 <= single_tool_agreement <= 1.0:
         raise ValueError("single_tool_agreement must be in [0, 1]")
-    agr = agreement_table(df, tools, tau)
+    agr = agreement_table(df, tools, tau, overlap)
     bio = biological_consistency(df, tools, features)
     n_tools = len(tools)
     out = agr.copy()
