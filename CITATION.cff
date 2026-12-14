@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it."
+title: "Adaptive ensemble metagenomic binning"
+authors:
+  - family-names: Mishra
+    given-names: Jiya
+repository-code: "https://github.com/JiyaMishra/Adaptive-ensemble-metagenomic-binning"
+version: 0.2.0

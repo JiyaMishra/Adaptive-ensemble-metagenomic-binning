@@ -1,0 +1,12 @@
+# Benchmark settings: use >= 6 independent seeds/datasets so paired tests can reach p < 0.05
+# (Wilcoxon with n=5 pairs cannot go below p = 0.0625).
+tools: [metabat_bin, maxbin_bin, vamb_bin]
+tau: 0.5
+weights: {agreement: 0.50, biological: 0.35, coverage: 0.15}
+random_seed: 42
+seeds: [42, 43, 44, 45, 46, 47, 48, 49]
+datasets:
+  - {id: simulated_demo, path: data/simulated/demo.csv, kind: simulated}
+  # - {id: CAMI_II_marine, path: data/processed/cami_marine/assignments.csv, kind: cami}
+  # - {id: ERR13958310, path: data/processed/ERR13958310_1500/assignments.csv, kind: real}
+quality_assessment: {checkm2: true, gunc: true, drep: true}   # run via workflow/Snakefile on real data
