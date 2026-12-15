@@ -120,6 +120,15 @@ def run_pipeline():
     print("=" * 60)
     confidence_guided_refinement.main()
 
+    # one decision table: the two selectors must not silently disagree (see docs/legacy_results_reconciliation.md)
+    try:
+        import sys as _s; _s.path.insert(0, str(config.ROOT_DIR if hasattr(config, "ROOT_DIR") else config.RESULTS_DIR.parents[1]))
+        from src.ensemble.legacy import reconcile as _rec
+        _r = _rec(config.RESULTS_DIR)
+        print("selector consistency:", _r.get("summary", _r))
+    except Exception as _e:  # never block the pipeline on the check
+        print(f"selector consistency check skipped: {_e}")
+
     print("\n" + "=" * 60)
     print("STEP 9: Feature Coherence Bin Refinement")
     print("=" * 60)
