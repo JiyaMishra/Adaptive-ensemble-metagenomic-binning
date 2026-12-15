@@ -25,7 +25,7 @@ jobs:
       - name: Databases
         run: |
           export PATH=/tmp/mm/envs/q/bin:$PATH
-          (checkm2 database --download --path ./db_checkm2 && mkdir -p db_gunc && gunc download_db ./db_gunc; df -h /) 2>&1 | tee logs/db.log
+          (checkm2 database --download --path ./db_checkm2; df -h /) 2>&1 | tee logs/db.log
       - name: Score (min 200 kb variants)
         env: {VARIANTS: assignments_min200kb}
         run: |
