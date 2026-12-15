@@ -65,3 +65,22 @@ Implemented and tested (113 tests). Benchmarked **only on simulated data** (`scr
 Not done: DAS Tool / metaWRAP / Binette baselines, CAMI / mock-community / ERR13958310 benchmarks, CheckM2/GUNC
 scoring. They need datasets and tools that cannot be downloaded from this workspace; `workflow/Snakefile`
 has the CheckM2/GUNC rules ready.
+
+## Findings on routing, adaptive weights and thresholds (simulated benchmark, 10 seeds, F1 mean)
+
+| configuration | easy | medium | hard | one_weak_tool |
+|---|---|---|---|---|
+| A1 majority consensus | 0.997 | 0.939 | 0.806 | 0.961 |
+| A1b consensus tuned on validation | 0.997 | 0.969 | 0.809 | 0.973 |
+| A7 refinement tuned | 0.986 | 0.911 | 0.730 | 0.951 |
+| A8 routed, 30% heavy budget | 0.995 | 0.884 | 0.741 | 0.953 |
+| A8 routed, unlimited | 0.985 | 0.628 | 0.518 | 0.861 |
+| A8b all contigs heavy | 0.985 | 0.516 | n/a | 0.861 |
+
+* **Routing does not improve quality; it saves compute.** The 30%-budget run beats "all heavy" only because FAST_PATH contigs keep their
+  consensus vote, so fewer contigs are exposed to S3's drop-heavy refinement. The more contigs routed to FAST_PATH, the closer the result
+  moves to plain consensus (A1), which is still higher. Report routing as a resource trade-off, not a quality gain.
+* **Adaptive weights (A6) are experimental.** They hurt in the hard scenario (F1 0.378 vs 0.806); they are off by default and must not be presented as an improvement.
+* **Thresholds:** `src.ensemble.legacy.legacy_thresholds` reproduces the original skew-IQR rule exactly (`tests/test_threshold_unification.py`,
+  24 cases against the original function). The quantile and supervised rules are the new methods; the legacy rule is kept as the reference.
+* **Selectors:** the legacy pipeline now prints a selector-consistency report after Step 8 so `final_bins.csv` and the adaptive decisions cannot silently disagree.
