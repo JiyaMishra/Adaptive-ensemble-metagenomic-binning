@@ -24,7 +24,7 @@ PY
 done
 GDB=$(find ./db_gunc -name "gunc_db_*.dmnd" 2>/dev/null | head -1)
 for B in $RD/bins/*/; do M=$(basename $B)
-  checkm2 predict -i $B -x fa -o $RD/quality/$M/checkm2 -t $T --database_path ./db_checkm2/CheckM2_database/uniref100.KO.1.dmnd --force
+  python scripts/checkm2_run.py predict -i $B -x fa -o $RD/quality/$M/checkm2 -t $T --database_path ./db_checkm2/CheckM2_database/uniref100.KO.1.dmnd --force
   n_in=$(ls $B | wc -l); n_out=$(( $(wc -l < $RD/quality/$M/checkm2/quality_report.tsv) - 1 ))
   echo "CHECKM2 $M: $n_out of $n_in bins scored"
   [ -n "$GDB" ] && gunc run -d $B -e .fa -o $RD/quality/$M/gunc -r "$GDB" -t $T || echo "GUNC skipped for $M (no db / failed)"
