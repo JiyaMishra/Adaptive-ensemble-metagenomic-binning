@@ -1,0 +1,13 @@
+configuration,versus,metric,n_pairs,mean_diff,ci95_low,ci95_high,wilcoxon_p,cohens_dz
+A0_maxbin_bin,A1_majority_consensus,f1,3,-0.13177872689070136,-0.14744216357119577,-0.11637382225617521,0.25,-8.4822707480402
+A0_metabat_bin,A1_majority_consensus,f1,3,-0.01788572532988771,-0.02703731911652707,-0.013239815030096191,0.25,-2.25663955854173
+A0_vamb_bin,A1_majority_consensus,f1,3,-0.23824119863836826,-0.40843344689498534,-0.1443654384830857,0.25,-1.6135310713226092
+A1b_consensus_tuned_on_validation,A1_majority_consensus,f1,3,0.017942433383609863,0.0,0.0490196078431373,0.5,0.664023970589866
+A2_consensus_plus_confidence,A1_majority_consensus,f1,3,0.000620848078475178,0.0,0.001862544235425534,1.0,0.5773502691896257
+A3_confidence_plus_refinement,A1_majority_consensus,f1,1,-0.005371187416075229,,,,
+A4_refinement_calibrated_reliability,A1_majority_consensus,f1,1,0.0,,,,
+A5_full_plus_explainability,A1_majority_consensus,f1,1,0.0,,,,
+A6_full_plus_adaptive_weights,A1_majority_consensus,f1,1,-0.0026789131266743427,,,,
+A7_refinement_tuned_on_validation,A1_majority_consensus,f1,3,-0.3295578540648497,-0.4609830602610387,-0.2515686274509803,0.25,-2.8787940750762777
+A8_routed_budget_30pct,A1_majority_consensus,f1,3,-0.05370282321978174,-0.08233157023027193,0.0,0.5,-1.1538582762399607
+A8_routed_budget_unlimited,A1_majority_consensus,f1,1,0.0,,,,
