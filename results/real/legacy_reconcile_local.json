@@ -1,0 +1,30 @@
+{
+  "files": {
+    "ensemble_dataframe": null,
+    "confidence_scores": {
+      "rows": 19482,
+      "contigs": 19482
+    },
+    "adaptive_decisions": null,
+    "final_bins": {
+      "rows": 19482,
+      "contigs": 19482
+    },
+    "metabat": {
+      "rows": 19482,
+      "contigs": 19482
+    },
+    "maxbin": {
+      "rows": 18973,
+      "contigs": 18973
+    },
+    "vamb": {
+      "rows": 13237,
+      "contigs": 13237
+    }
+  },
+  "findings": [
+    "ensemble_dataframe: file missing (/mnt/user-data/uploads/Desktop/Adaptive-ensemble-metagenomic-binning/framework/results/ensemble_dataframe.csv)",
+    "adaptive_decisions: file missing (/mnt/user-data/uploads/Desktop/Adaptive-ensemble-metagenomic-binning/framework/results/adaptive_decisions.csv)"
+  ]
+}
