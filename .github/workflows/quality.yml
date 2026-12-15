@@ -17,29 +17,25 @@ jobs:
           df -h /
       - uses: actions/checkout@v4
         with: {lfs: true}
-      - uses: mamba-org/setup-micromamba@v2
-        with:
-          environment-name: q
-          create-args: >-
-            -c conda-forge -c bioconda python=3.11 checkm2 gunc binette pandas numpy scipy pyyaml scikit-learn
-          cache-environment: false
-      - name: Databases
-        shell: bash -el {0}
+      - name: Install tools (micromamba)
         run: |
-          checkm2 database --download --path ./db_checkm2
-          gunc download_db ./db_gunc
-          df -h /
+          mkdir -p logs
+          (curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj -C /tmp bin/micromamba
+           /tmp/bin/micromamba create -y -n q -r /tmp/mm -c conda-forge -c bioconda checkm2 gunc binette pandas numpy scipy pyyaml scikit-learn) 2>&1 | tee logs/install.log
+      - name: Databases
+        run: |
+          export PATH=/tmp/mm/envs/q/bin:$PATH
+          (checkm2 database --download --path ./db_checkm2 && gunc download_db ./db_gunc; df -h /) 2>&1 | tee logs/db.log
       - name: Score (min 200 kb variants)
-        shell: bash -el {0}
         env: {VARIANTS: assignments_min200kb}
         run: |
-          pip install -q -r requirements.txt || true
-          bash scripts/run_quality.sh 4
+          export PATH=/tmp/mm/envs/q/bin:$PATH
+          pip install -q shap matplotlib tabulate 2>&1 | tail -3 || true
+          bash scripts/run_quality.sh 4 2>&1 | tee logs/score.log
       - name: Publish results to branch quality-results (small files only)
         if: always()
-        shell: bash -el {0}
         run: |
-          mkdir -p out && cp results/real/ERR13958310/quality_summary.csv out/ 2>/dev/null || true
+          mkdir -p out && cp -r logs out/ 2>/dev/null; cp results/real/ERR13958310/quality_summary.csv out/ 2>/dev/null || true
           find results/real/ERR13958310/quality \( -name quality_report.tsv -o -name "GUNC.*maxCSS_level.tsv" \) 2>/dev/null | while read f; do d=out/$(echo $f | sed 's#.*/quality/##'); mkdir -p $(dirname $d); cp $f $d; done
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git checkout -b quality-results && git add -f out && git commit -qm "quality results" && git push -f origin quality-results
