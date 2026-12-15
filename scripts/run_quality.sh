@@ -8,7 +8,7 @@ set -euo pipefail
 T=${1:-4}; RD=results/real/ERR13958310; FA=data/assemblies/ERR13958310_1500/final.contigs.fa
 CFG=configs/real_ERR13958310.yaml
 [ "$(head -c 7 "$FA")" = "version" ] && { echo "assembly is an LFS pointer: run git lfs pull"; exit 1; }
-for A in assignments assignments_min200kb; do
+for A in ${VARIANTS:-assignments assignments_min200kb}; do
   P=$([ $A = assignments ] && echo raw || echo min200kb)
   for S in consensus confidence_guided adaptive_refinement; do
     python -m src.cli --config $CFG audit --assignments $RD/$A.csv --out $RD/q_${P}_$S --strategy $S --run-id q_${P}_$S
@@ -27,5 +27,5 @@ for B in $RD/bins/*/; do M=$(basename $B)
   gunc run -d $B -e .fa -o $RD/quality/$M/gunc -r ./db_gunc/gunc_db_progenomes2.1.dmnd -t $T
 done
 # Binette needs the per-tool bin dirs (same ones as above); DAS Tool needs contig2bin tables
-binette -d $RD/bins/min200kb_metabat $RD/bins/min200kb_maxbin $RD/bins/min200kb_vamb -c $FA --checkm2_db ./db_checkm2/CheckM2_database/uniref100.KO.1.dmnd -o $RD/quality/binette -t $T || true
+[ -d $RD/bins/min200kb_metabat ] && binette -d $RD/bins/min200kb_metabat $RD/bins/min200kb_maxbin $RD/bins/min200kb_vamb -c $FA --checkm2_db ./db_checkm2/CheckM2_database/uniref100.KO.1.dmnd -o $RD/quality/binette -t $T || true
 python scripts/summarize_quality.py --root $RD/quality --out $RD/quality_summary.csv
