@@ -21,11 +21,11 @@ jobs:
         run: |
           mkdir -p logs
           (curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj -C /tmp bin/micromamba
-           /tmp/bin/micromamba create -y -n q -r /tmp/mm -c conda-forge -c bioconda checkm2 gunc binette pandas numpy scipy pyyaml scikit-learn) 2>&1 | tee logs/install.log
+           /tmp/bin/micromamba create -y -n q -r /tmp/mm -c conda-forge -c bioconda python=3.11 checkm2 gunc binette pandas numpy scipy pyyaml scikit-learn) 2>&1 | tee logs/install.log
       - name: Databases
         run: |
           export PATH=/tmp/mm/envs/q/bin:$PATH
-          (checkm2 database --download --path ./db_checkm2 && gunc download_db ./db_gunc; df -h /) 2>&1 | tee logs/db.log
+          (checkm2 database --download --path ./db_checkm2 && mkdir -p db_gunc && gunc download_db ./db_gunc; df -h /) 2>&1 | tee logs/db.log
       - name: Score (min 200 kb variants)
         env: {VARIANTS: assignments_min200kb}
         run: |

@@ -22,9 +22,12 @@ PY
     python scripts/write_consensus_bins.py --assembly $FA --decisions $RD/q_${P}_$TOOL.csv --out $RD/bins/${P}_$TOOL
   done
 done
+GDB=$(find ./db_gunc -name "gunc_db_*.dmnd" 2>/dev/null | head -1)
 for B in $RD/bins/*/; do M=$(basename $B)
   checkm2 predict -i $B -x fa -o $RD/quality/$M/checkm2 -t $T --database_path ./db_checkm2/CheckM2_database/uniref100.KO.1.dmnd --force
-  gunc run -d $B -e .fa -o $RD/quality/$M/gunc -r ./db_gunc/gunc_db_progenomes2.1.dmnd -t $T
+  n_in=$(ls $B | wc -l); n_out=$(( $(wc -l < $RD/quality/$M/checkm2/quality_report.tsv) - 1 ))
+  echo "CHECKM2 $M: $n_out of $n_in bins scored"
+  [ -n "$GDB" ] && gunc run -d $B -e .fa -o $RD/quality/$M/gunc -r "$GDB" -t $T || echo "GUNC skipped for $M (no db / failed)"
 done
 # Binette needs the per-tool bin dirs (same ones as above); DAS Tool needs contig2bin tables
 [ -d $RD/bins/min200kb_metabat ] && binette -d $RD/bins/min200kb_metabat $RD/bins/min200kb_maxbin $RD/bins/min200kb_vamb -c $FA --checkm2_db ./db_checkm2/CheckM2_database/uniref100.KO.1.dmnd -o $RD/quality/binette -t $T || true
