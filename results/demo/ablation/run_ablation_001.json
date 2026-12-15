@@ -1,0 +1,53 @@
+{
+  "run_id": "ablation_001",
+  "timestamp_utc": "2026-12-15T16:00:06.950559+00:00",
+  "execution_status": "completed",
+  "configuration_hash": "778445ee70d819c8",
+  "configuration": {
+    "tools": [
+      "metabat_bin",
+      "maxbin_bin",
+      "vamb_bin"
+    ],
+    "tau": 0.5,
+    "weights": {
+      "agreement": 0.5,
+      "biological": 0.35,
+      "coverage": 0.15
+    },
+    "random_seed": 42,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "random_seed": 42,
+  "software_versions": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "external_tools": {
+      "metabat2": null,
+      "maxbin2": null,
+      "vamb": "Vamb 5.0.4",
+      "checkm2": null,
+      "gunc": null,
+      "drep": null,
+      "megahit": null,
+      "bwa": null,
+      "samtools": null
+    },
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.6.1",
+    "shap": "0.54.1",
+    "PyYAML": "6.0.3"
+  },
+  "input_files": {
+    "results/demo/with_truth.csv": "fc89b6c01184c809affb6d8a0d386e9e189c3745136a56bf5b39e81d8738ed26"
+  },
+  "runtime_seconds": 69.51457050100001,
+  "peak_memory_mb": 232.84765625,
+  "results": {}
+}

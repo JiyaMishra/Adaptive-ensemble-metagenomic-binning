@@ -1,0 +1,99 @@
+{
+  "run_id": "demo_confidence_guided",
+  "timestamp_utc": "2026-12-15T15:58:44.673449+00:00",
+  "execution_status": "completed",
+  "configuration_hash": "778445ee70d819c8",
+  "configuration": {
+    "tools": [
+      "metabat_bin",
+      "maxbin_bin",
+      "vamb_bin"
+    ],
+    "tau": 0.5,
+    "weights": {
+      "agreement": 0.5,
+      "biological": 0.35,
+      "coverage": 0.15
+    },
+    "random_seed": 42,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "random_seed": 42,
+  "software_versions": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "external_tools": {
+      "metabat2": null,
+      "maxbin2": null,
+      "vamb": "Vamb 5.0.4",
+      "checkm2": null,
+      "gunc": null,
+      "drep": null,
+      "megahit": null,
+      "bwa": null,
+      "samtools": null
+    },
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.6.1",
+    "shap": "0.54.1",
+    "PyYAML": "6.0.3"
+  },
+  "input_files": {
+    "data/demo/assignments.csv": "d8c69dbaaa99c52caa5955cb239315074a40f74eaf4c034f171ea689e607d677"
+  },
+  "runtime_seconds": 0.12282094400001142,
+  "peak_memory_mb": 224.609375,
+  "results": {
+    "stage_1_input": {
+      "input_contigs": 788
+    },
+    "stage_2_binners": {
+      "assigned_by_tool": {
+        "metabat_bin": 765,
+        "maxbin_bin": 691,
+        "vamb_bin": 544
+      },
+      "bins_by_tool": {
+        "metabat_bin": 13,
+        "maxbin_bin": 16,
+        "vamb_bin": 14
+      },
+      "assigned_by_any_tool": 788,
+      "assigned_by_no_tool": 0
+    },
+    "stage_3_agreement": {
+      "unanimous": 1,
+      "majority": 36,
+      "disagreement": 720,
+      "single": 31,
+      "none": 0
+    },
+    "stage_4_confidence": {
+      "HIGH": 197,
+      "MEDIUM": 394,
+      "LOW": 197
+    },
+    "stage_5_refinement": {
+      "strategy": "confidence_guided",
+      "retained": 591,
+      "reassigned": 0,
+      "dropped": 197,
+      "never_assigned": 0,
+      "final_assigned": 591,
+      "final_unassigned": 197,
+      "selected_from_tool": {
+        "metabat_bin": 573,
+        "maxbin_bin": 17,
+        "vamb_bin": 1
+      },
+      "clusters_before": 24,
+      "clusters_after": 24
+    }
+  }
+}

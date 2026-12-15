@@ -1,0 +1,46 @@
+{
+  "stage_1_input": {
+    "input_contigs": 788
+  },
+  "stage_2_binners": {
+    "assigned_by_any_tool": 788,
+    "assigned_by_no_tool": 0,
+    "assigned_by_tool": {
+      "maxbin_bin": 691,
+      "metabat_bin": 765,
+      "vamb_bin": 544
+    },
+    "bins_by_tool": {
+      "maxbin_bin": 16,
+      "metabat_bin": 13,
+      "vamb_bin": 14
+    }
+  },
+  "stage_3_agreement": {
+    "disagreement": 720,
+    "majority": 36,
+    "none": 0,
+    "single": 31,
+    "unanimous": 1
+  },
+  "stage_4_confidence": {
+    "HIGH": 197,
+    "LOW": 197,
+    "MEDIUM": 394
+  },
+  "stage_5_refinement": {
+    "clusters_after": 13,
+    "clusters_before": 24,
+    "dropped": 557,
+    "final_assigned": 231,
+    "final_unassigned": 557,
+    "never_assigned": 0,
+    "reassigned": 0,
+    "retained": 231,
+    "selected_from_tool": {
+      "maxbin_bin": 1,
+      "metabat_bin": 230
+    },
+    "strategy": "adaptive_refinement"
+  }
+}
