@@ -1,0 +1,45 @@
+name: quality-scoring
+on:
+  workflow_dispatch:
+  push:
+    branches: [quality-run]
+    paths: [".github/workflows/quality.yml"]
+permissions:
+  contents: write
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Free disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@v4
+        with: {lfs: true}
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: q
+          create-args: >-
+            -c conda-forge -c bioconda python=3.11 checkm2 gunc binette pandas numpy scipy pyyaml scikit-learn
+          cache-environment: false
+      - name: Databases
+        shell: bash -el {0}
+        run: |
+          checkm2 database --download --path ./db_checkm2
+          gunc download_db ./db_gunc
+          df -h /
+      - name: Score (min 200 kb variants)
+        shell: bash -el {0}
+        env: {VARIANTS: assignments_min200kb}
+        run: |
+          pip install -q -r requirements.txt || true
+          bash scripts/run_quality.sh 4
+      - name: Publish results to branch quality-results (small files only)
+        if: always()
+        shell: bash -el {0}
+        run: |
+          mkdir -p out && cp results/real/ERR13958310/quality_summary.csv out/ 2>/dev/null || true
+          find results/real/ERR13958310/quality \( -name quality_report.tsv -o -name "GUNC.*maxCSS_level.tsv" \) 2>/dev/null | while read f; do d=out/$(echo $f | sed 's#.*/quality/##'); mkdir -p $(dirname $d); cp $f $d; done
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git checkout -b quality-results && git add -f out && git commit -qm "quality results" && git push -f origin quality-results
