@@ -38,3 +38,20 @@ Run records now include external tool versions (`metabat2`, `maxbin2`, `vamb`, `
 Per-seed records for the simulated benchmark are in `results/benchmarks/runs/`.
 `docker/Dockerfile.full` installs the binners and quality tools; it has not been built here (no Docker daemon in the authoring workspace).
 No LICENSE file is included on purpose: the project has a patent filing, so choose the licence (and timing of any open release) yourself.
+
+## Real quality scores (CheckM2 / GUNC / Binette) - run on a machine with internet
+
+The authoring sandbox cannot reach the CheckM2/GUNC database hosts, so these were not run there. On your Mac/Linux box:
+```bash
+git lfs pull
+mamba create -n q -c conda-forge -c bioconda checkm2 gunc binette dastool && conda activate q
+checkm2 database --download --path ./db_checkm2 && gunc download_db ./db_gunc
+bash scripts/run_quality.sh 4        # writes results/real/ERR13958310/quality_summary.csv (HQ/MQ counts, contamination, GUNC pass rate)
+```
+`quality_summary.csv` compares the three raw binners, Binette, and the S1/S2/S3 strategies. Use it to (a) confirm or reject the
+0.50/0.35/0.15 weights: rerun `scripts/run_quality.sh` with `--weights` presets from `configs/` and keep the weights with the best HQ+MQ at
+equal contamination, and (b) fill in the real-data ablation. Until this file exists, no claim of biological improvement on real data is supported.
+
+## Licence and Docker
+No LICENSE is bundled (patent filing: choose it yourself, e.g. keep all rights until grant, or Apache-2.0 which has a patent clause).
+`docker/Dockerfile.full` is untested: `docker build -f docker/Dockerfile.full -t aembin .` (works with your Colima setup).
