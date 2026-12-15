@@ -25,7 +25,7 @@ jobs:
       - name: Databases
         run: |
           export PATH=/tmp/mm/envs/q/bin:$PATH
-          (checkm2 database --download --path ./db_checkm2; df -h /) 2>&1 | tee logs/db.log
+          (for i in 1 2 3 4 5 6; do checkm2 database --download --path ./db_checkm2 && break; echo "retry $i"; sleep 60; done; ls db_checkm2/CheckM2_database/; df -h /) 2>&1 | tee logs/db.log
       - name: Score (min 200 kb variants)
         env: {VARIANTS: assignments_min200kb}
         run: |
@@ -39,4 +39,4 @@ jobs:
           find results/real/ERR13958310/quality \( -name quality_report.tsv -o -name "GUNC.*maxCSS_level.tsv" \) 2>/dev/null | while read f; do d=out/$(echo $f | sed 's#.*/quality/##'); mkdir -p $(dirname $d); cp $f $d; done
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git checkout -b quality-results && git add -f out && git commit -qm "quality results" && git push -f origin quality-results
-# rerun 1797344506
+# rerun2
