@@ -20,7 +20,8 @@ with open(a.assembly) as fh:
             c = cluster.get(cid)
             cur = c if c is not None and sizes[c] >= a.min_contigs else None
             if cur is not None:
-                handles.setdefault(cur, open(out / f"{cur}.fa", "w"))
+                if cur not in handles:   # (setdefault(open(...)) re-opened and truncated the file on every contig)
+                    handles[cur] = open(out / f"{cur}.fa", "w")
                 written += 1
         if cur is not None:
             handles[cur].write(line)
