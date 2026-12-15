@@ -22,7 +22,7 @@ PY
     python scripts/write_consensus_bins.py --assembly $FA --decisions $RD/q_${P}_$TOOL.csv --out $RD/bins/${P}_$TOOL
   done
 done
-GDB=$(find ./db_gunc -name "gunc_db_*.dmnd" 2>/dev/null | head -1)
+GDB=$(find ./db_gunc -name "gunc_db_*.dmnd" 2>/dev/null | head -1 || true); true
 for B in $RD/bins/*/; do M=$(basename $B)
   python scripts/checkm2_run.py predict -i $B -x fa -o $RD/quality/$M/checkm2 -t $T --database_path ./db_checkm2/CheckM2_database/uniref100.KO.1.dmnd --force
   n_in=$(ls $B | wc -l); n_out=$(( $(wc -l < $RD/quality/$M/checkm2/quality_report.tsv) - 1 ))
