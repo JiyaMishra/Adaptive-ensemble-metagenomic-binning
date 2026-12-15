@@ -1,0 +1,13 @@
+# Real-data run on the repository's ERR13958310 assembly (>=1500 bp contigs; Git LFS file -> run `git lfs pull`).
+dataset: ERR13958310
+assembly: data/assemblies/ERR13958310_1500/final.contigs.fa
+depth: data/processed/ERR13958310/depth.txt                 # jgi-style depth table (contigName, contigLen, totalAvgDepth, ...)
+maxbin_abundance: data/processed/ERR13958310/maxbin_abundance.txt
+vamb_abundance: data/processed/ERR13958310_1500/vamb_abundance.tsv
+features: data/processed/ERR13958310_1500/featurematrix.csv
+threads: 2
+random_seed: 42
+tools: [metabat_bin, maxbin_bin, vamb_bin]
+tau: 0.5
+weights: {agreement: 0.50, biological: 0.35, coverage: 0.15}
+seeds: [42]

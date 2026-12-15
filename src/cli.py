@@ -112,6 +112,17 @@ def cmd_weights(a, cfg):
     print("corr(A, V) on validation:", res.attrs.get("corr_A_V"))
 
 
+def cmd_reconcile(a, cfg):
+    import json
+    from .ensemble.legacy import reconcile
+    rep = reconcile(a.results_dir, a.feature_matrix)
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(rep, indent=2))
+    for f in rep["findings"]:
+        print("-", f)
+    print(f"{len(rep['findings'])} finding(s); full report: {a.out}")
+
+
 def build_parser():
     p = argparse.ArgumentParser(prog="python -m src.cli")
     p.add_argument("--config", default=None)
@@ -127,6 +138,8 @@ def build_parser():
     s.add_argument("--run-id", default="ablation_001"); s.set_defaults(fn=cmd_ablation)
     s = sub.add_parser("weights"); s.add_argument("--data", required=True); s.add_argument("--out", required=True)
     s.set_defaults(fn=cmd_weights)
+    s = sub.add_parser("reconcile"); s.add_argument("--results-dir", required=True)
+    s.add_argument("--feature-matrix"); s.add_argument("--out", required=True); s.set_defaults(fn=cmd_reconcile)
     return p
 
 

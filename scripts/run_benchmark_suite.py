@@ -8,7 +8,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.evaluation.benchmarking import run_ablation
+from src.evaluation.benchmarking import run_ablation, weight_experiment_for_dataset
+from src.evaluation.reporting import write_run_record
 from src.evaluation.reporting import aggregate_ablation
 from src.evaluation.simulate import TOOLS, simulate_dataset
 
@@ -28,7 +29,7 @@ def main():
     ap.add_argument("--seeds", type=int, default=12)
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    allruns, summaries, comps = [], [], []
+    allruns, summaries, comps, wexp = [], [], [], []
     for name, kw in SCENARIOS.items():
         runs = []
         for seed in range(100, 100 + a.seeds):
@@ -36,6 +37,12 @@ def main():
             r = run_ablation(data, TOOLS, seed=seed)
             r.insert(0, "scenario", name)
             runs.append(r)
+            w = weight_experiment_for_dataset(data, TOOLS, seed=seed)
+            w.insert(0, "seed", seed); w.insert(0, "scenario", name); wexp.append(w)
+            write_run_record(out / "runs", f"{name}_seed{seed}", {"scenario": name, **{k: str(v) for k, v in kw.items()}},
+                             seed, "completed", float(r["runtime_seconds"].sum()), float(r["peak_rss_mb"].max()),
+                             [], {"configurations": r.set_index("configuration")[["precision", "recall", "f1", "HQ_MAGs",
+                                  "runtime_seconds", "cpu_seconds", "peak_rss_mb"]].round(6).to_dict("index")})
         runs = pd.concat(runs, ignore_index=True)
         allruns.append(runs)
         for metric in ("f1", "precision", "recall", "HQ_MAGs"):
@@ -46,6 +53,7 @@ def main():
     pd.concat(allruns).to_csv(out / "all_runs.csv", index=False)
     pd.concat(summaries).to_csv(out / "summary.csv", index=False)
     pd.concat(comps).to_csv(out / "paired_vs_A1.csv", index=False)
+    pd.concat(wexp).to_csv(out / "weight_experiments.csv", index=False)
 
 
 if __name__ == "__main__":

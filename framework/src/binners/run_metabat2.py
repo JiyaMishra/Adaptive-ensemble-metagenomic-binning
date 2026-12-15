@@ -39,13 +39,11 @@ def validate_inputs():
 
 
 def write_fallback_assignments(output_dir):
-    output_file = output_dir / "metabat_assignments.csv"
-    with output_file.open("w", newline="") as assignments_file:
-        writer = csv.writer(assignments_file)
-        writer.writerow(["Contig", "Bin"])
-    print(
-        "[WARNING] MetaBAT2 segfaulted on this dataset. "
-        f"Generated empty fallback assignments at {output_file}."
+    """MetaBAT2 crashed. Do NOT write an empty assignment file and carry on: that silently turns the
+    three-binner ensemble into a two-binner one. Fail loudly instead."""
+    raise RuntimeError(
+        "MetaBAT2 crashed (segmentation fault) on this dataset. Refusing to continue with an empty "
+        "MetaBAT2 result; fix the MetaBAT2 install/inputs or run it on another machine, then re-run."
     )
 
 

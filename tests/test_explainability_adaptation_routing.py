@@ -115,4 +115,4 @@ def test_resource_monitor_measures_real_work():
         a = np.ones((1000, 1000))
         a.sum()
     assert m.runtime_seconds > 0 and m.peak_python_mb > 1 and m.peak_rss_mb > 0
-    assert set(m.as_dict()) == {"runtime_seconds", "peak_python_mb", "peak_rss_mb"}
+    assert {"runtime_seconds", "cpu_seconds", "cpu_utilization", "peak_python_mb", "peak_rss_mb"} <= set(m.as_dict())

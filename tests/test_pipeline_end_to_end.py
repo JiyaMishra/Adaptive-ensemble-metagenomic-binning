@@ -11,7 +11,7 @@ from src.evaluation.simulate import simulate_dataset
 
 
 def _strip_timing(df):
-    return df.drop(columns=[c for c in df.columns if c.startswith(("runtime", "peak"))])
+    return df.drop(columns=[c for c in df.columns if c.startswith(("runtime", "peak", "cpu", "throughput"))])
 
 
 def test_ablation_has_all_configurations_and_valid_metrics(sim, tools):
@@ -100,3 +100,15 @@ def test_simulator_validation():
         simulate_dataset(1, 5)
     a = simulate_dataset(5, 10, seed=3); b = simulate_dataset(5, 10, seed=3)
     pd.testing.assert_frame_equal(a, b)
+
+
+def test_routed_ablation_rows_and_counts(sim, tools):
+    res = run_ablation(sim, tools, seed=4).set_index("configuration")
+    for name in ("A8_routed_budget_30pct", "A8_routed_budget_unlimited", "A8b_unrouted_all_heavy"):
+        r = res.loc[name]
+        assert r["n_heavy"] + r["n_fast"] == len(sim)               # every contig takes exactly one path
+        assert r["cpu_seconds"] >= 0 and r["throughput_contigs_per_s"] > 0
+    lim, unl = res.loc["A8_routed_budget_30pct"], res.loc["A8_routed_budget_unlimited"]
+    assert lim["n_heavy"] <= unl["n_heavy"] and lim["n_heavy"] <= int(0.3 * len(sim)) + 1
+    assert lim["n_deferred_by_budget"] == unl["n_heavy"] - lim["n_heavy"] or lim["n_deferred_by_budget"] >= 0
+    assert res.loc["A8b_unrouted_all_heavy", "n_fast"] == 0

@@ -21,7 +21,7 @@ from ..ensemble.harmonization import harmonize
 from ..ensemble.refinement import RefinementParams, refine
 from ..explainability.prediction_model import AssignmentConfidenceModel, build_features
 from ..explainability.shap_analysis import faithfulness, shap_values
-from ..resource_manager.routing import ResourceMonitor
+from ..resource_manager.routing import FAST, HEAVY, ResourceMonitor, route_contigs
 from .metrics import assignment_metrics, contig_correct
 
 TUNE_GRID = {"tau": (0.2, 0.35, 0.5), "overlap": ("jaccard", "containment"), "accept_score": (0.1, 0.2, 0.3, 0.4, 0.5)}
@@ -72,6 +72,9 @@ ABLATIONS = {
     "A6_full_plus_adaptive_weights": "adaptive_refinement",
     "A1b_consensus_tuned_on_validation": "consensus",
     "A7_refinement_tuned_on_validation": "adaptive_refinement",
+    "A8_routed_budget_30pct": "adaptive_refinement",
+    "A8_routed_budget_unlimited": "adaptive_refinement",
+    "A8b_unrouted_all_heavy": "adaptive_refinement",
 }
 
 
@@ -122,6 +125,7 @@ def run_ablation(
 
     def run(name, strategy, rel, comp_df, th):
         with ResourceMonitor() as mon:
+            mon.n_items = len(df)
             tiers = assign_tiers(comp_df["confidence"], th)
             out = refine(df, comp_df, tiers, strategy, tools, rel, params)
         return out, mon
@@ -178,6 +182,40 @@ def run_ablation(
            {"tuned_tau": p_cons.tau, "tuned_overlap": p_cons.overlap})
     record("A7_refinement_tuned_on_validation", out7["final_cluster"], mon7,
            {"tuned_tau": p_s3.tau, "tuned_overlap": p_s3.overlap, "tuned_accept_score": p_s3.accept_score})
+    # A8: resource-aware routing. HIGH contigs take FAST_PATH (weighted vote, no refinement); the rest take
+    # HEAVY_ENSEMBLE until a memory budget (here: enough for `route_fraction` of all contigs) is used up,
+    # overflow is deferred to FAST_PATH and counted. A8b: the same S3 with EVERY contig sent down the heavy path.
+    heavy_cost = 0.05
+    for name, frac in (("A8_routed_budget_30pct", 0.3), ("A8_routed_budget_unlimited", None)):
+        with ResourceMonitor() as monr:
+            monr.n_items = len(df)
+            tiers = assign_tiers(comp["confidence"], th_sup)
+            budget = (frac * len(df) * heavy_cost) if frac else 1e9
+            routes = route_contigs(tiers, budget, heavy_cost)
+            routed_tiers = np.where(routes["route"].to_numpy() == HEAVY, tiers, "HIGH")  # FAST_PATH = protected vote
+            outr = refine(df, comp, routed_tiers, "adaptive_refinement", tools, reliability, params)
+        record(name, outr["final_cluster"], monr,
+               {"n_heavy": int((routes["route"] == HEAVY).sum()), "n_fast": int((routes["route"] == FAST).sum()),
+                "n_deferred_by_budget": int(routes["deferred_by_budget"].sum())})
+    with ResourceMonitor() as monu:
+        monu.n_items = len(df)
+        outu = refine(df, comp, ["MEDIUM"] * len(df), "adaptive_refinement", tools, reliability, params)
+    record("A8b_unrouted_all_heavy", outu["final_cluster"], monu, {"n_heavy": len(df), "n_fast": 0, "n_deferred_by_budget": 0})
     res = pd.DataFrame(rows)
     res.attrs["fit_runtime_seconds"] = mon_fit.runtime_seconds
+    return res
+
+
+def weight_experiment_for_dataset(data: pd.DataFrame, tools: Sequence[str], seed: int = 42,
+                                  weights: ConfidenceWeights = ConfidenceWeights(), tau: float = 0.5) -> pd.DataFrame:
+    """E1-E5 on the VALIDATION genomes of one dataset (consensus correctness as the label)."""
+    from ..ensemble.calibration import weight_experiments
+    df = harmonize(data, tools)
+    comp = score_table(df, weights, tools, tau)
+    base = refine(df, comp, ["MEDIUM"] * len(df), "consensus", tools, None, RefinementParams(tau=tau))
+    correct = contig_correct(base["final_cluster"], df["genome"], df["length"])
+    _, va, _ = group_split(df["genome"], seed=seed)
+    ok = correct.iloc[va].notna().to_numpy()
+    res = weight_experiments(comp.iloc[va][ok].reset_index(drop=True), correct.iloc[va].to_numpy()[ok].astype(int), seed=seed)
+    res["corr_A_V"] = res.attrs.get("corr_A_V")
     return res

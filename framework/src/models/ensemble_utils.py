@@ -94,6 +94,21 @@ def build_ensemble_dataframe():
     maxbin = load_maxbin()
     vamb = load_vamb()
 
+    # Guard against mixing datasets (e.g. 494-contig binner tables with a 19,482-contig
+    # feature matrix) and against silently empty binners.
+    known = set(features["contig_id"].astype(str))
+    for name, table in (("MetaBAT2", metabat), ("MaxBin2", maxbin), ("VAMB", vamb)):
+        if len(table) == 0:
+            print(f"WARNING: {name} produced no assignments; the ensemble has fewer than three binners.")
+            continue
+        foreign = set(table["contig_id"].astype(str)) - known
+        if foreign:
+            raise ValueError(
+                f"{name}: {len(foreign)} of {len(table)} contigs are not in the feature matrix "
+                f"(e.g. {sorted(foreign)[:3]}). The binner outputs and the feature matrix come from "
+                "different datasets; re-run the binners on the configured assembly."
+            )
+
     df = features.merge(
         metabat,
         on="contig_id",
