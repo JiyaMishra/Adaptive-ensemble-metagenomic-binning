@@ -1,0 +1,103 @@
+{
+  "run_id": "real_confidence_guided",
+  "timestamp_utc": "2026-12-15T09:15:38.829056+00:00",
+  "execution_status": "completed",
+  "configuration_hash": "d436640353e4d926",
+  "configuration": {
+    "tools": [
+      "metabat_bin",
+      "maxbin_bin",
+      "vamb_bin"
+    ],
+    "tau": 0.5,
+    "weights": {
+      "agreement": 0.5,
+      "biological": 0.35,
+      "coverage": 0.15
+    },
+    "random_seed": 42,
+    "seeds": [
+      42
+    ],
+    "dataset": "ERR13958310",
+    "assembly": "data/assemblies/ERR13958310_1500/final.contigs.fa",
+    "depth": "data/processed/ERR13958310/depth.txt",
+    "maxbin_abundance": "data/processed/ERR13958310/maxbin_abundance.txt",
+    "vamb_abundance": "data/processed/ERR13958310_1500/vamb_abundance.tsv",
+    "features": "data/processed/ERR13958310_1500/featurematrix.csv",
+    "threads": 2
+  },
+  "random_seed": 42,
+  "software_versions": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "external_tools": {
+      "metabat2": null,
+      "maxbin2": null,
+      "vamb": "Vamb 5.0.4",
+      "checkm2": null,
+      "gunc": null,
+      "drep": null,
+      "megahit": null,
+      "bwa": null,
+      "samtools": null
+    },
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.6.1",
+    "shap": "0.54.1",
+    "PyYAML": "6.0.3"
+  },
+  "input_files": {
+    "results/real/ERR13958310/assignments.csv": "3784769a2539f792caea4be73f11e645244d3b84045a5623a83d6c30f85aec8c"
+  },
+  "runtime_seconds": 0.7259343350001473,
+  "peak_memory_mb": 318.99609375,
+  "results": {
+    "stage_1_input": {
+      "input_contigs": 19482
+    },
+    "stage_2_binners": {
+      "assigned_by_tool": {
+        "metabat_bin": 19482,
+        "maxbin_bin": 18973,
+        "vamb_bin": 13237
+      },
+      "bins_by_tool": {
+        "metabat_bin": 2091,
+        "maxbin_bin": 39,
+        "vamb_bin": 11931
+      },
+      "assigned_by_any_tool": 19482,
+      "assigned_by_no_tool": 0
+    },
+    "stage_3_agreement": {
+      "unanimous": 1326,
+      "majority": 3836,
+      "disagreement": 14104,
+      "single": 216,
+      "none": 0
+    },
+    "stage_4_confidence": {
+      "HIGH": 4871,
+      "MEDIUM": 9740,
+      "LOW": 4871
+    },
+    "stage_5_refinement": {
+      "strategy": "confidence_guided",
+      "retained": 14611,
+      "reassigned": 0,
+      "dropped": 4871,
+      "never_assigned": 0,
+      "final_assigned": 14611,
+      "final_unassigned": 4871,
+      "selected_from_tool": {
+        "metabat_bin": 14597,
+        "maxbin_bin": 14
+      },
+      "clusters_before": 2091,
+      "clusters_after": 746
+    }
+  }
+}

@@ -26,4 +26,12 @@ res = r.groupby("configuration")[["runtime_seconds", "peak_rss_mb"]].mean().roun
 out += ["## Mean runtime (s) and process peak RSS (MB)", "", res.to_markdown(), ""]
 f = r[r.configuration == "A5_full_plus_explainability"].groupby("scenario")[["model_auroc", "confidence_auroc", "model_ece", "shap_faithful"]].mean().round(3)
 out += ["## Assignment-confidence model and SHAP faithfulness", "", f.to_markdown(), ""]
+w = pd.read_csv("results/benchmarks/weight_experiments.csv")
+wt = w.groupby(["scenario", "experiment"])[["auroc", "ece"]].mean().round(3).unstack("scenario")
+out += ["## Confidence-weight experiments E1-E5 (validation genomes; mean AUROC / ECE of confidence vs consensus correctness)", "",
+        "E1 = original 0.50/0.35/0.15. Higher AUROC and lower ECE are better.", "", wt.to_markdown(), "",
+        f"Mean corr(A, V) (double-counting check): {w.groupby('scenario')['corr_A_V'].mean().round(3).to_dict()}", ""]
+routed = r[r.configuration.str.startswith("A8")].groupby(["scenario", "configuration"])[
+    ["f1", "recall", "precision", "runtime_seconds", "cpu_seconds", "throughput_contigs_per_s", "peak_rss_mb", "n_heavy", "n_fast", "n_deferred_by_budget"]].mean().round(3)
+out += ["## Routed (FAST_PATH / HEAVY_ENSEMBLE) vs unrouted", "", routed.to_markdown(), ""]
 open("results/benchmarks/REPORT.md", "w").write("\n".join(out))

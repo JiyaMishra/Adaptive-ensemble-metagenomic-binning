@@ -89,22 +89,53 @@
 
 | configuration                        |   runtime_seconds |   peak_rss_mb |
 |:-------------------------------------|------------------:|--------------:|
-| A0_metabat_bin                       |              0    |        228.83 |
-| A0_maxbin_bin                        |              0    |        228.88 |
-| A0_vamb_bin                          |              0    |        228.88 |
-| A1_majority_consensus                |              0.04 |        228.92 |
-| A1b_consensus_tuned_on_validation    |             27.2  |        229.12 |
-| A2_consensus_plus_confidence         |              0.04 |        228.92 |
-| A3_confidence_plus_refinement        |              0.53 |        228.92 |
-| A4_refinement_calibrated_reliability |              0.56 |        228.92 |
-| A6_full_plus_adaptive_weights        |              0.59 |        229.02 |
-| A7_refinement_tuned_on_validation    |             27.2  |        229.12 |
+| A0_metabat_bin                       |              0    |        231.85 |
+| A0_maxbin_bin                        |              0    |        231.89 |
+| A0_vamb_bin                          |              0    |        231.89 |
+| A1_majority_consensus                |              0.04 |        231.91 |
+| A1b_consensus_tuned_on_validation    |             24.52 |        232.13 |
+| A2_consensus_plus_confidence         |              0.04 |        231.91 |
+| A3_confidence_plus_refinement        |              0.51 |        231.91 |
+| A4_refinement_calibrated_reliability |              0.5  |        231.92 |
+| A6_full_plus_adaptive_weights        |              0.52 |        232.04 |
+| A7_refinement_tuned_on_validation    |             24.52 |        232.13 |
 
 ## Assignment-confidence model and SHAP faithfulness
 
 | scenario      |   model_auroc |   confidence_auroc |   model_ece |   shap_faithful |
 |:--------------|--------------:|-------------------:|------------:|----------------:|
 | easy          |         0.974 |              0.989 |       0.009 |               1 |
-| hard          |         0.716 |              0.733 |       0.098 |               1 |
-| medium        |         0.835 |              0.84  |       0.131 |               1 |
+| hard          |         0.717 |              0.733 |       0.098 |               1 |
+| medium        |         0.833 |              0.84  |       0.131 |               1 |
 | one_weak_tool |         0.957 |              0.918 |       0.035 |               1 |
+
+## Confidence-weight experiments E1-E5 (validation genomes; mean AUROC / ECE of confidence vs consensus correctness)
+
+E1 = original 0.50/0.35/0.15. Higher AUROC and lower ECE are better.
+
+| experiment         |   ('auroc', 'easy') |   ('auroc', 'hard') |   ('auroc', 'medium') |   ('auroc', 'one_weak_tool') |   ('ece', 'easy') |   ('ece', 'hard') |   ('ece', 'medium') |   ('ece', 'one_weak_tool') |
+|:-------------------|--------------------:|--------------------:|----------------------:|-----------------------------:|------------------:|------------------:|--------------------:|---------------------------:|
+| E1_original        |               0.992 |               0.767 |                 0.873 |                        0.927 |             0.277 |             0.265 |               0.342 |                      0.402 |
+| E2_equal           |               0.989 |               0.669 |                 0.831 |                        0.891 |             0.219 |             0.148 |               0.237 |                      0.287 |
+| E3_agreement_heavy |               0.99  |               0.774 |                 0.879 |                        0.931 |             0.298 |             0.378 |               0.434 |                      0.496 |
+| E4_biology_heavy   |               0.979 |               0.703 |                 0.814 |                        0.867 |             0.276 |             0.13  |               0.238 |                      0.294 |
+| E5_learned         |               0.99  |               0.781 |                 0.883 |                        0.944 |             0.274 |             0.331 |               0.419 |                      0.536 |
+
+Mean corr(A, V) (double-counting check): {'easy': 0.06, 'hard': -0.378, 'medium': -0.04, 'one_weak_tool': -0.052}
+
+## Routed (FAST_PATH / HEAVY_ENSEMBLE) vs unrouted
+
+|                                                 |      f1 |   recall |   precision |   runtime_seconds |   cpu_seconds |   throughput_contigs_per_s |   peak_rss_mb |   n_heavy |   n_fast |   n_deferred_by_budget |
+|:------------------------------------------------|--------:|---------:|------------:|------------------:|--------------:|---------------------------:|--------------:|----------:|---------:|-----------------------:|
+| ('easy', 'A8_routed_budget_30pct')              |   0.995 |    0.991 |       0.998 |             0.782 |         0.778 |                   1161.46  |       227.953 |     268.9 |    629.4 |                  629.4 |
+| ('easy', 'A8_routed_budget_unlimited')          |   0.985 |    0.971 |       0.999 |             0.141 |         0.14  |                   6374.49  |       227.953 |     898.3 |      0   |                    0   |
+| ('easy', 'A8b_unrouted_all_heavy')              |   0.985 |    0.971 |       0.999 |             0.145 |         0.143 |                   6283.34  |       227.953 |     898.3 |      0   |                    0   |
+| ('hard', 'A8_routed_budget_30pct')              |   0.741 |    0.656 |       0.851 |             1.313 |         1.307 |                    982.683 |       234.32  |     378.4 |    884.4 |                  540.6 |
+| ('hard', 'A8_routed_budget_unlimited')          |   0.518 |    0.274 |       0.942 |             1.153 |         1.146 |                   2209.68  |       234.32  |     919   |    343.8 |                    0   |
+| ('hard', 'A8b_unrouted_all_heavy')              | nan     |    0     |     nan     |             0.237 |         0.237 |                   5633.03  |       234.32  |    1262.8 |      0   |                    0   |
+| ('medium', 'A8_routed_budget_30pct')            |   0.884 |    0.818 |       0.964 |             1.06  |         1.051 |                   1226.94  |       231.433 |     339.4 |    865   |                  617.4 |
+| ('medium', 'A8_routed_budget_unlimited')        |   0.628 |    0.492 |       0.996 |             0.494 |         0.491 |                   4679.18  |       231.433 |     956.8 |    247.6 |                    0   |
+| ('medium', 'A8b_unrouted_all_heavy')            |   0.516 |    0.36  |       1     |             0.193 |         0.192 |                   6251.89  |       231.433 |    1204.4 |      0   |                    0   |
+| ('one_weak_tool', 'A8_routed_budget_30pct')     |   0.953 |    0.932 |       0.974 |             0.989 |         0.986 |                   1229.12  |       234.845 |     360.9 |    843.5 |                  843.5 |
+| ('one_weak_tool', 'A8_routed_budget_unlimited') |   0.861 |    0.756 |       1     |             0.2   |         0.199 |                   6066.41  |       234.845 |    1204.4 |      0   |                    0   |
+| ('one_weak_tool', 'A8b_unrouted_all_heavy')     |   0.861 |    0.756 |       1     |             0.192 |         0.191 |                   6298.97  |       234.845 |    1204.4 |      0   |                    0   |

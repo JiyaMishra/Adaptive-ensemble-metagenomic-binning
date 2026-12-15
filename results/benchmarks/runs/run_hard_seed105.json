@@ -1,0 +1,171 @@
+{
+  "run_id": "hard_seed105",
+  "timestamp_utc": "2026-12-15T09:34:25.486489+00:00",
+  "execution_status": "completed",
+  "configuration_hash": "e87b724d196d7b3a",
+  "configuration": {
+    "scenario": "hard",
+    "n_genomes": "25",
+    "contigs_per_genome": "50",
+    "tool_accuracy": "(0.75, 0.65, 0.7)",
+    "tool_unassigned": "(0.1, 0.2, 0.15)",
+    "split_prob": "0.3",
+    "merge_prob": "0.2",
+    "feature_noise": "2.0"
+  },
+  "random_seed": 105,
+  "software_versions": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "external_tools": {
+      "metabat2": null,
+      "maxbin2": null,
+      "vamb": "Vamb 5.0.4",
+      "checkm2": null,
+      "gunc": null,
+      "drep": null,
+      "megahit": null,
+      "bwa": null,
+      "samtools": null
+    },
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.6.1",
+    "shap": "0.54.1",
+    "PyYAML": "6.0.3"
+  },
+  "input_files": {},
+  "runtime_seconds": 22.527581119000843,
+  "peak_memory_mb": 234.5078125,
+  "results": {
+    "configurations": {
+      "A0_metabat_bin": {
+        "precision": 0.862876,
+        "recall": 0.788991,
+        "f1": 0.824281,
+        "HQ_MAGs": 0,
+        "runtime_seconds": 6.9e-05,
+        "cpu_seconds": 7.4e-05,
+        "peak_rss_mb": 234.507812
+      },
+      "A0_maxbin_bin": {
+        "precision": 0.714286,
+        "recall": 0.550459,
+        "f1": 0.621762,
+        "HQ_MAGs": 0,
+        "runtime_seconds": 6.7e-05,
+        "cpu_seconds": 7.2e-05,
+        "peak_rss_mb": 234.507812
+      },
+      "A0_vamb_bin": {
+        "precision": 0.759857,
+        "recall": 0.648318,
+        "f1": 0.69967,
+        "HQ_MAGs": 0,
+        "runtime_seconds": 6.5e-05,
+        "cpu_seconds": 6.9e-05,
+        "peak_rss_mb": 234.507812
+      },
+      "A1_majority_consensus": {
+        "precision": 0.865443,
+        "recall": 0.865443,
+        "f1": 0.865443,
+        "HQ_MAGs": 0,
+        "runtime_seconds": 0.039031,
+        "cpu_seconds": 0.038712,
+        "peak_rss_mb": 234.507812
+      },
+      "A2_consensus_plus_confidence": {
+        "precision": 0.865443,
+        "recall": 0.865443,
+        "f1": 0.865443,
+        "HQ_MAGs": 0,
+        "runtime_seconds": 0.040251,
+        "cpu_seconds": 0.04019,
+        "peak_rss_mb": 234.507812
+      },
+      "A3_confidence_plus_refinement": {
+        "precision": NaN,
+        "recall": 0.0,
+        "f1": NaN,
+        "HQ_MAGs": 0,
+        "runtime_seconds": 0.305091,
+        "cpu_seconds": 0.295052,
+        "peak_rss_mb": 234.507812
+      },
+      "A4_refinement_calibrated_reliability": {
+        "precision": NaN,
+        "recall": 0.0,
+        "f1": NaN,
+        "HQ_MAGs": 0,
+        "runtime_seconds": 0.200911,
+        "cpu_seconds": 0.200919,
+        "peak_rss_mb": 234.507812
+      },
+      "A5_full_plus_explainability": {
+        "precision": NaN,
+        "recall": 0.0,
+        "f1": NaN,
+        "HQ_MAGs": 0,
+        "runtime_seconds": 0.200911,
+        "cpu_seconds": 0.200919,
+        "peak_rss_mb": 234.507812
+      },
+      "A6_full_plus_adaptive_weights": {
+        "precision": NaN,
+        "recall": 0.0,
+        "f1": NaN,
+        "HQ_MAGs": 0,
+        "runtime_seconds": 0.215188,
+        "cpu_seconds": 0.212359,
+        "peak_rss_mb": 234.507812
+      },
+      "A1b_consensus_tuned_on_validation": {
+        "precision": 0.877676,
+        "recall": 0.877676,
+        "f1": 0.877676,
+        "HQ_MAGs": 1,
+        "runtime_seconds": 10.006116,
+        "cpu_seconds": 9.923912,
+        "peak_rss_mb": 234.507812
+      },
+      "A7_refinement_tuned_on_validation": {
+        "precision": 0.98913,
+        "recall": 0.556575,
+        "f1": 0.712329,
+        "HQ_MAGs": 0,
+        "runtime_seconds": 10.006116,
+        "cpu_seconds": 9.923912,
+        "peak_rss_mb": 234.507812
+      },
+      "A8_routed_budget_30pct": {
+        "precision": 0.883459,
+        "recall": 0.718654,
+        "f1": 0.79258,
+        "HQ_MAGs": 0,
+        "runtime_seconds": 1.083921,
+        "cpu_seconds": 1.080024,
+        "peak_rss_mb": 234.507812
+      },
+      "A8_routed_budget_unlimited": {
+        "precision": NaN,
+        "recall": 0.0,
+        "f1": NaN,
+        "HQ_MAGs": 0,
+        "runtime_seconds": 0.226732,
+        "cpu_seconds": 0.226291,
+        "peak_rss_mb": 234.507812
+      },
+      "A8b_unrouted_all_heavy": {
+        "precision": NaN,
+        "recall": 0.0,
+        "f1": NaN,
+        "HQ_MAGs": 0,
+        "runtime_seconds": 0.203111,
+        "cpu_seconds": 0.20291,
+        "peak_rss_mb": 234.507812
+      }
+    }
+  }
+}

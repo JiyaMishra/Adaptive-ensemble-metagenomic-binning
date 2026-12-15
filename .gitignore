@@ -40,3 +40,8 @@ data/simulated/
 .snakemake/
 __pycache__/
 .pytest_cache/
+
+# real binner outputs / bin FASTAs (large; regenerate with workflow/Snakefile real_all)
+framework/results/
+results/real/**/bins/
+results/test_runs/*.xml

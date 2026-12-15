@@ -42,3 +42,54 @@ rule gunc:
     output: directory("results/quality/{ds}/gunc")
     threads: 8
     shell: "gunc run --input_dir {input} --out_dir {output} --threads {threads}"
+
+
+# =====================================================================================
+# REAL-DATA WORKFLOW  (needs MetaBAT2, MaxBin2, VAMB, CheckM2, GUNC on PATH - see environment.yml)
+#   snakemake -s workflow/Snakefile --configfile configs/real_ERR13958310.yaml --cores 2 real_all
+# Parameters are the same as framework/src/binners/run_*.py. Every rule writes a log under results/real/logs/.
+# =====================================================================================
+RD = f"results/real/{config.get('dataset', 'ERR13958310')}"
+
+rule real_all:
+    input: f"{RD}/ensemble/audit.json", f"{RD}/ensemble/run_audit_real.json"
+
+rule real_metabat2:
+    input: fa=config.get("assembly", ""), depth=config.get("depth", "")
+    output: directory(f"{RD}/bins/metabat2")
+    threads: config.get("threads", 2)
+    log: f"{RD}/logs/metabat2.log"
+    shell: "mkdir -p {output} && metabat2 -i {input.fa} -a {input.depth} -o {output}/bin -m 1500 -s 1500 -x 0 --minCVSum 0 "
+           "--maxEdges 500 --minS 60 --noAdd -t {threads} -v > {log} 2>&1"
+
+rule real_maxbin2:
+    input: fa=config.get("assembly", ""), abund=config.get("maxbin_abundance", "")
+    output: directory(f"{RD}/bins/maxbin2")
+    threads: config.get("threads", 2)
+    log: f"{RD}/logs/maxbin2.log"
+    shell: "mkdir -p {output} && run_MaxBin.pl -contig {input.fa} -abund {input.abund} -out {output}/bin -thread {threads} > {log} 2>&1"
+
+rule real_vamb:
+    input: fa=config.get("assembly", ""), abund=config.get("vamb_abundance", "")
+    output: directory(f"{RD}/bins/vamb")
+    threads: 1
+    log: f"{RD}/logs/vamb.log"
+    shell: "vamb bin default --outdir {output} --fasta {input.fa} --abundance_tsv {input.abund} -p {threads} > {log} 2>&1"
+
+rule real_assignments:              # parse binner output -> one validated table (fails on double-assigned or foreign contigs)
+    input: fa=config.get("assembly", ""), mb=f"{RD}/bins/metabat2", mx=f"{RD}/bins/maxbin2", vb=f"{RD}/bins/vamb",
+           feats=config.get("features", "")
+    output: f"{RD}/assignments.csv"
+    shell: "python scripts/build_assignments.py --assembly {input.fa} --metabat {input.mb} --maxbin {input.mx} "
+           "--vamb {input.vb}/vae_clusters_unsplit.tsv --features {input.feats} --out {output}"
+
+rule real_audit:                    # stage-by-stage accounting + run record (tool versions, hashes, runtime, memory)
+    input: f"{RD}/assignments.csv"
+    output: f"{RD}/ensemble/audit.json", f"{RD}/ensemble/run_audit_real.json"
+    shell: "python -m src.cli --config configs/real_ERR13958310.yaml audit --assignments {input} --out {RD}/ensemble "
+           "--strategy confidence_guided --run-id audit_real"
+
+rule real_bin_fastas:               # one FASTA per consensus cluster, for CheckM2/GUNC
+    input: fa=config.get("assembly", ""), dec=f"{RD}/ensemble/decisions.csv"
+    output: directory(f"{RD}/bins/ensemble")
+    shell: "python scripts/write_consensus_bins.py --assembly {input.fa} --decisions {input.dec} --out {output}"

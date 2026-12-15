@@ -25,6 +25,11 @@ class ResourceMonitor:
     runtime_seconds: float = float("nan")
     peak_python_mb: float = float("nan")
     peak_rss_mb: float = float("nan")
+    cpu_seconds: float = float("nan")      # process CPU time (user+system) during the block
+    cpu_utilization: float = float("nan")  # cpu_seconds / wall seconds (>1 means several cores)
+    n_items: int | None = None             # set by the caller to get throughput
+    throughput_per_s: float = float("nan")
+    _c0: float = field(default=0.0, repr=False)
     _t0: float = field(default=0.0, repr=False)
     _was_tracing: bool = field(default=False, repr=False)
 
@@ -34,11 +39,16 @@ class ResourceMonitor:
             tracemalloc.start()
         else:
             tracemalloc.reset_peak()
+        self._c0 = time.process_time()
         self._t0 = time.perf_counter()
         return self
 
     def __exit__(self, *exc):
         self.runtime_seconds = time.perf_counter() - self._t0
+        self.cpu_seconds = time.process_time() - self._c0
+        self.cpu_utilization = self.cpu_seconds / self.runtime_seconds if self.runtime_seconds > 0 else float("nan")
+        if self.n_items is not None and self.runtime_seconds > 0:
+            self.throughput_per_s = self.n_items / self.runtime_seconds
         _, peak = tracemalloc.get_traced_memory()
         self.peak_python_mb = peak / 1e6
         if not self._was_tracing:
@@ -49,8 +59,9 @@ class ResourceMonitor:
         return False
 
     def as_dict(self) -> dict:
-        return {"runtime_seconds": self.runtime_seconds, "peak_python_mb": self.peak_python_mb,
-                "peak_rss_mb": self.peak_rss_mb}
+        return {"runtime_seconds": self.runtime_seconds, "cpu_seconds": self.cpu_seconds,
+                "cpu_utilization": self.cpu_utilization, "throughput_contigs_per_s": self.throughput_per_s,
+                "peak_python_mb": self.peak_python_mb, "peak_rss_mb": self.peak_rss_mb}
 
 
 def _is_linux() -> bool:

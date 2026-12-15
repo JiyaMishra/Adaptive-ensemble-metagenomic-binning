@@ -28,8 +28,36 @@ def config_hash(cfg: dict) -> str:
     return hashlib.sha256(json.dumps(cfg, sort_keys=True, default=str).encode()).hexdigest()[:16]
 
 
+EXTERNAL_TOOLS = {
+    "metabat2": ["metabat2", "--help"], "maxbin2": ["run_MaxBin.pl", "-v"], "vamb": ["vamb", "--version"],
+    "checkm2": ["checkm2", "--version"], "gunc": ["gunc", "--version"], "drep": ["dRep", "-h"],
+    "megahit": ["megahit", "--version"], "bwa": ["bwa"], "samtools": ["samtools", "--version"],
+}
+
+
+def external_tool_versions() -> dict:
+    """First line of each tool's version/help output, or None when not installed.
+    Recorded in every run record so binner versions are never left implicit."""
+    import shutil
+    import subprocess
+    out = {}
+    for name, cmd in EXTERNAL_TOOLS.items():
+        if shutil.which(cmd[0]) is None:
+            out[name] = None
+            continue
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
+            text = (r.stdout + r.stderr).strip().splitlines()
+            line = next((l for l in text if any(ch.isdigit() for ch in l)), text[0] if text else "")
+            out[name] = line.strip()[:120] or "installed (version not reported)"
+        except Exception as e:  # pragma: no cover
+            out[name] = f"installed (version query failed: {type(e).__name__})"
+    return out
+
+
 def software_versions() -> dict:
     out = {"python": sys.version.split()[0], "platform": platform.platform()}
+    out["external_tools"] = external_tool_versions()
     for p in PACKAGES:
         try:
             out[p] = metadata.version(p)
