@@ -1,0 +1,227 @@
+audit OK: all invariants hold (19482 contigs). outputs in results/real/ERR13958310/q_min200kb_consensus
+19282 contigs written to 63 bin files in results/real/ERR13958310/bins/min200kb_consensus
+audit OK: all invariants hold (19482 contigs). outputs in results/real/ERR13958310/q_min200kb_confidence_guided
+14611 contigs written to 63 bin files in results/real/ERR13958310/bins/min200kb_confidence_guided
+audit OK: all invariants hold (19482 contigs). outputs in results/real/ERR13958310/q_min200kb_adaptive_refinement
+5419 contigs written to 28 bin files in results/real/ERR13958310/bins/min200kb_adaptive_refinement
+15933 contigs written to 40 bin files in results/real/ERR13958310/bins/min200kb_metabat
+18973 contigs written to 39 bin files in results/real/ERR13958310/bins/min200kb_maxbin
+1257 contigs written to 19 bin files in results/real/ERR13958310/bins/min200kb_vamb
+[12/15/2026 03:21:13 PM] INFO: Running CheckM2 version 1.1.0
+[12/15/2026 03:21:13 PM] INFO: Custom database path provided for predict run. Checking database at ./db_checkm2/CheckM2_database/uniref100.KO.1.dmnd...
+[12/15/2026 03:21:16 PM] INFO: Running quality prediction workflow with 4 threads.
+/tmp/mm/envs/q/lib/python3.12/site-packages/checkm2/../sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator MinMaxScaler from version 1.6.1 when using version 1.10.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[12/15/2026 03:21:16 PM] INFO: Calling genes in 28 bins with 4 threads:
+    Finished processing 1 of 28 (3.57%) bins.    Finished processing 2 of 28 (7.14%) bins.    Finished processing 3 of 28 (10.71%) bins.    Finished processing 4 of 28 (14.29%) bins.    Finished processing 5 of 28 (17.86%) bins.    Finished processing 6 of 28 (21.43%) bins.    Finished processing 7 of 28 (25.00%) bins.    Finished processing 8 of 28 (28.57%) bins.    Finished processing 9 of 28 (32.14%) bins.    Finished processing 10 of 28 (35.71%) bins.    Finished processing 11 of 28 (39.29%) bins.    Finished processing 12 of 28 (42.86%) bins.    Finished processing 13 of 28 (46.43%) bins.    Finished processing 14 of 28 (50.00%) bins.    Finished processing 15 of 28 (53.57%) bins.    Finished processing 16 of 28 (57.14%) bins.    Finished processing 17 of 28 (60.71%) bins.    Finished processing 18 of 28 (64.29%) bins.    Finished processing 19 of 28 (67.86%) bins.    Finished processing 20 of 28 (71.43%) bins.    Finished processing 21 of 28 (75.00%) bins.    Finished processing 22 of 28 (78.57%) bins.    Finished processing 23 of 28 (82.14%) bins.    Finished processing 24 of 28 (85.71%) bins.    Finished processing 25 of 28 (89.29%) bins.    Finished processing 26 of 28 (92.86%) bins.    Finished processing 27 of 28 (96.43%) bins.    Finished processing 28 of 28 (100.00%) bins.
+[12/15/2026 03:22:17 PM] INFO: Calculating metadata for 28 bins with 4 threads:
+    Finished processing 1 of 28 (3.57%) bin metadata.    Finished processing 2 of 28 (7.14%) bin metadata.    Finished processing 3 of 28 (10.71%) bin metadata.    Finished processing 4 of 28 (14.29%) bin metadata.    Finished processing 5 of 28 (17.86%) bin metadata.    Finished processing 6 of 28 (21.43%) bin metadata.    Finished processing 7 of 28 (25.00%) bin metadata.    Finished processing 8 of 28 (28.57%) bin metadata.    Finished processing 9 of 28 (32.14%) bin metadata.    Finished processing 10 of 28 (35.71%) bin metadata.    Finished processing 11 of 28 (39.29%) bin metadata.    Finished processing 12 of 28 (42.86%) bin metadata.    Finished processing 13 of 28 (46.43%) bin metadata.    Finished processing 14 of 28 (50.00%) bin metadata.    Finished processing 15 of 28 (53.57%) bin metadata.    Finished processing 16 of 28 (57.14%) bin metadata.    Finished processing 17 of 28 (60.71%) bin metadata.    Finished processing 18 of 28 (64.29%) bin metadata.    Finished processing 19 of 28 (67.86%) bin metadata.    Finished processing 20 of 28 (71.43%) bin metadata.    Finished processing 21 of 28 (75.00%) bin metadata.    Finished processing 22 of 28 (78.57%) bin metadata.    Finished processing 23 of 28 (82.14%) bin metadata.    Finished processing 24 of 28 (85.71%) bin metadata.    Finished processing 25 of 28 (89.29%) bin metadata.    Finished processing 26 of 28 (92.86%) bin metadata.    Finished processing 27 of 28 (96.43%) bin metadata.    Finished processing 28 of 28 (100.00%) bin metadata.
+[12/15/2026 03:22:17 PM] INFO: Annotating input genomes with DIAMOND using 4 threads
+[1;33mWarning: This version of DIAMOND is more than 180 days old. It is recommended to always use the latest version.
+[0;39m[12/15/2026 03:25:51 PM] INFO: Processing DIAMOND output
+[12/15/2026 03:25:51 PM] INFO: Predicting completeness and contamination using ML models.
+[12/15/2026 03:25:55 PM] INFO: Parsing all results and constructing final output table.
+[12/15/2026 03:25:55 PM] INFO: CheckM2 finished successfully.
+CHECKM2 min200kb_adaptive_refinement: 28 of 28 bins scored
+GUNC skipped for min200kb_adaptive_refinement (no db / failed)
+[12/15/2026 03:25:59 PM] INFO: Running CheckM2 version 1.1.0
+[12/15/2026 03:25:59 PM] INFO: Custom database path provided for predict run. Checking database at ./db_checkm2/CheckM2_database/uniref100.KO.1.dmnd...
+[12/15/2026 03:26:02 PM] INFO: Running quality prediction workflow with 4 threads.
+/tmp/mm/envs/q/lib/python3.12/site-packages/checkm2/../sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator MinMaxScaler from version 1.6.1 when using version 1.10.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[12/15/2026 03:26:02 PM] INFO: Calling genes in 63 bins with 4 threads:
+    Finished processing 1 of 63 (1.59%) bins.    Finished processing 2 of 63 (3.17%) bins.    Finished processing 3 of 63 (4.76%) bins.    Finished processing 4 of 63 (6.35%) bins.    Finished processing 5 of 63 (7.94%) bins.    Finished processing 6 of 63 (9.52%) bins.    Finished processing 7 of 63 (11.11%) bins.    Finished processing 8 of 63 (12.70%) bins.    Finished processing 9 of 63 (14.29%) bins.    Finished processing 10 of 63 (15.87%) bins.    Finished processing 11 of 63 (17.46%) bins.    Finished processing 12 of 63 (19.05%) bins.    Finished processing 13 of 63 (20.63%) bins.    Finished processing 14 of 63 (22.22%) bins.    Finished processing 15 of 63 (23.81%) bins.    Finished processing 16 of 63 (25.40%) bins.    Finished processing 17 of 63 (26.98%) bins.    Finished processing 18 of 63 (28.57%) bins.    Finished processing 19 of 63 (30.16%) bins.    Finished processing 20 of 63 (31.75%) bins.    Finished processing 21 of 63 (33.33%) bins.    Finished processing 22 of 63 (34.92%) bins.    Finished processing 23 of 63 (36.51%) bins.    Finished processing 24 of 63 (38.10%) bins.    Finished processing 25 of 63 (39.68%) bins.    Finished processing 26 of 63 (41.27%) bins.    Finished processing 27 of 63 (42.86%) bins.    Finished processing 28 of 63 (44.44%) bins.    Finished processing 29 of 63 (46.03%) bins.    Finished processing 30 of 63 (47.62%) bins.    Finished processing 31 of 63 (49.21%) bins.    Finished processing 32 of 63 (50.79%) bins.    Finished processing 33 of 63 (52.38%) bins.    Finished processing 34 of 63 (53.97%) bins.    Finished processing 35 of 63 (55.56%) bins.    Finished processing 36 of 63 (57.14%) bins.    Finished processing 37 of 63 (58.73%) bins.    Finished processing 38 of 63 (60.32%) bins.    Finished processing 39 of 63 (61.90%) bins.    Finished processing 40 of 63 (63.49%) bins.    Finished processing 41 of 63 (65.08%) bins.    Finished processing 42 of 63 (66.67%) bins.    Finished processing 43 of 63 (68.25%) bins.    Finished processing 44 of 63 (69.84%) bins.    Finished processing 45 of 63 (71.43%) bins.    Finished processing 46 of 63 (73.02%) bins.    Finished processing 47 of 63 (74.60%) bins.    Finished processing 48 of 63 (76.19%) bins.    Finished processing 49 of 63 (77.78%) bins.    Finished processing 50 of 63 (79.37%) bins.    Finished processing 51 of 63 (80.95%) bins.    Finished processing 52 of 63 (82.54%) bins.    Finished processing 53 of 63 (84.13%) bins.    Finished processing 54 of 63 (85.71%) bins.    Finished processing 55 of 63 (87.30%) bins.    Finished processing 56 of 63 (88.89%) bins.    Finished processing 57 of 63 (90.48%) bins.    Finished processing 58 of 63 (92.06%) bins.    Finished processing 59 of 63 (93.65%) bins.    Finished processing 60 of 63 (95.24%) bins.    Finished processing 61 of 63 (96.83%) bins.    Finished processing 62 of 63 (98.41%) bins.    Finished processing 63 of 63 (100.00%) bins.
+[12/15/2026 03:28:14 PM] INFO: Calculating metadata for 63 bins with 4 threads:
+    Finished processing 1 of 63 (1.59%) bin metadata.    Finished processing 2 of 63 (3.17%) bin metadata.    Finished processing 3 of 63 (4.76%) bin metadata.    Finished processing 4 of 63 (6.35%) bin metadata.    Finished processing 5 of 63 (7.94%) bin metadata.    Finished processing 6 of 63 (9.52%) bin metadata.    Finished processing 7 of 63 (11.11%) bin metadata.    Finished processing 8 of 63 (12.70%) bin metadata.    Finished processing 9 of 63 (14.29%) bin metadata.    Finished processing 10 of 63 (15.87%) bin metadata.    Finished processing 11 of 63 (17.46%) bin metadata.    Finished processing 12 of 63 (19.05%) bin metadata.    Finished processing 13 of 63 (20.63%) bin metadata.    Finished processing 14 of 63 (22.22%) bin metadata.    Finished processing 15 of 63 (23.81%) bin metadata.    Finished processing 16 of 63 (25.40%) bin metadata.    Finished processing 17 of 63 (26.98%) bin metadata.    Finished processing 18 of 63 (28.57%) bin metadata.    Finished processing 19 of 63 (30.16%) bin metadata.    Finished processing 20 of 63 (31.75%) bin metadata.    Finished processing 21 of 63 (33.33%) bin metadata.    Finished processing 22 of 63 (34.92%) bin metadata.    Finished processing 23 of 63 (36.51%) bin metadata.    Finished processing 24 of 63 (38.10%) bin metadata.    Finished processing 25 of 63 (39.68%) bin metadata.    Finished processing 26 of 63 (41.27%) bin metadata.    Finished processing 27 of 63 (42.86%) bin metadata.    Finished processing 28 of 63 (44.44%) bin metadata.    Finished processing 29 of 63 (46.03%) bin metadata.    Finished processing 30 of 63 (47.62%) bin metadata.    Finished processing 31 of 63 (49.21%) bin metadata.    Finished processing 32 of 63 (50.79%) bin metadata.    Finished processing 33 of 63 (52.38%) bin metadata.    Finished processing 34 of 63 (53.97%) bin metadata.    Finished processing 35 of 63 (55.56%) bin metadata.    Finished processing 36 of 63 (57.14%) bin metadata.    Finished processing 37 of 63 (58.73%) bin metadata.    Finished processing 38 of 63 (60.32%) bin metadata.    Finished processing 39 of 63 (61.90%) bin metadata.    Finished processing 40 of 63 (63.49%) bin metadata.    Finished processing 41 of 63 (65.08%) bin metadata.    Finished processing 42 of 63 (66.67%) bin metadata.    Finished processing 43 of 63 (68.25%) bin metadata.    Finished processing 44 of 63 (69.84%) bin metadata.    Finished processing 45 of 63 (71.43%) bin metadata.    Finished processing 46 of 63 (73.02%) bin metadata.    Finished processing 47 of 63 (74.60%) bin metadata.    Finished processing 48 of 63 (76.19%) bin metadata.    Finished processing 49 of 63 (77.78%) bin metadata.    Finished processing 50 of 63 (79.37%) bin metadata.    Finished processing 51 of 63 (80.95%) bin metadata.    Finished processing 52 of 63 (82.54%) bin metadata.    Finished processing 53 of 63 (84.13%) bin metadata.    Finished processing 54 of 63 (85.71%) bin metadata.    Finished processing 55 of 63 (87.30%) bin metadata.    Finished processing 56 of 63 (88.89%) bin metadata.    Finished processing 57 of 63 (90.48%) bin metadata.    Finished processing 58 of 63 (92.06%) bin metadata.    Finished processing 59 of 63 (93.65%) bin metadata.    Finished processing 60 of 63 (95.24%) bin metadata.    Finished processing 61 of 63 (96.83%) bin metadata.    Finished processing 62 of 63 (98.41%) bin metadata.    Finished processing 63 of 63 (100.00%) bin metadata.
+[12/15/2026 03:28:15 PM] INFO: Annotating input genomes with DIAMOND using 4 threads
+[1;33mWarning: This version of DIAMOND is more than 180 days old. It is recommended to always use the latest version.
+[0;39m[12/15/2026 03:33:38 PM] INFO: Processing DIAMOND output
+[12/15/2026 03:33:38 PM] INFO: Predicting completeness and contamination using ML models.
+[12/15/2026 03:33:43 PM] INFO: Parsing all results and constructing final output table.
+[12/15/2026 03:33:43 PM] INFO: CheckM2 finished successfully.
+CHECKM2 min200kb_confidence_guided: 63 of 63 bins scored
+GUNC skipped for min200kb_confidence_guided (no db / failed)
+[12/15/2026 03:33:46 PM] INFO: Running CheckM2 version 1.1.0
+[12/15/2026 03:33:46 PM] INFO: Custom database path provided for predict run. Checking database at ./db_checkm2/CheckM2_database/uniref100.KO.1.dmnd...
+[12/15/2026 03:33:49 PM] INFO: Running quality prediction workflow with 4 threads.
+/tmp/mm/envs/q/lib/python3.12/site-packages/checkm2/../sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator MinMaxScaler from version 1.6.1 when using version 1.10.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[12/15/2026 03:33:50 PM] INFO: Calling genes in 63 bins with 4 threads:
+    Finished processing 1 of 63 (1.59%) bins.    Finished processing 2 of 63 (3.17%) bins.    Finished processing 3 of 63 (4.76%) bins.    Finished processing 4 of 63 (6.35%) bins.    Finished processing 5 of 63 (7.94%) bins.    Finished processing 6 of 63 (9.52%) bins.    Finished processing 7 of 63 (11.11%) bins.    Finished processing 8 of 63 (12.70%) bins.    Finished processing 9 of 63 (14.29%) bins.    Finished processing 10 of 63 (15.87%) bins.    Finished processing 11 of 63 (17.46%) bins.    Finished processing 12 of 63 (19.05%) bins.    Finished processing 13 of 63 (20.63%) bins.    Finished processing 14 of 63 (22.22%) bins.    Finished processing 15 of 63 (23.81%) bins.    Finished processing 16 of 63 (25.40%) bins.    Finished processing 17 of 63 (26.98%) bins.    Finished processing 18 of 63 (28.57%) bins.    Finished processing 19 of 63 (30.16%) bins.    Finished processing 20 of 63 (31.75%) bins.    Finished processing 21 of 63 (33.33%) bins.    Finished processing 22 of 63 (34.92%) bins.    Finished processing 23 of 63 (36.51%) bins.    Finished processing 24 of 63 (38.10%) bins.    Finished processing 25 of 63 (39.68%) bins.    Finished processing 26 of 63 (41.27%) bins.    Finished processing 27 of 63 (42.86%) bins.    Finished processing 28 of 63 (44.44%) bins.    Finished processing 29 of 63 (46.03%) bins.    Finished processing 30 of 63 (47.62%) bins.    Finished processing 31 of 63 (49.21%) bins.    Finished processing 32 of 63 (50.79%) bins.    Finished processing 33 of 63 (52.38%) bins.    Finished processing 34 of 63 (53.97%) bins.    Finished processing 35 of 63 (55.56%) bins.    Finished processing 36 of 63 (57.14%) bins.    Finished processing 37 of 63 (58.73%) bins.    Finished processing 38 of 63 (60.32%) bins.    Finished processing 39 of 63 (61.90%) bins.    Finished processing 40 of 63 (63.49%) bins.    Finished processing 41 of 63 (65.08%) bins.    Finished processing 42 of 63 (66.67%) bins.    Finished processing 43 of 63 (68.25%) bins.    Finished processing 44 of 63 (69.84%) bins.    Finished processing 45 of 63 (71.43%) bins.    Finished processing 46 of 63 (73.02%) bins.    Finished processing 47 of 63 (74.60%) bins.    Finished processing 48 of 63 (76.19%) bins.    Finished processing 49 of 63 (77.78%) bins.    Finished processing 50 of 63 (79.37%) bins.    Finished processing 51 of 63 (80.95%) bins.    Finished processing 52 of 63 (82.54%) bins.    Finished processing 53 of 63 (84.13%) bins.    Finished processing 54 of 63 (85.71%) bins.    Finished processing 55 of 63 (87.30%) bins.    Finished processing 56 of 63 (88.89%) bins.    Finished processing 57 of 63 (90.48%) bins.    Finished processing 58 of 63 (92.06%) bins.    Finished processing 59 of 63 (93.65%) bins.    Finished processing 60 of 63 (95.24%) bins.    Finished processing 61 of 63 (96.83%) bins.    Finished processing 62 of 63 (98.41%) bins.    Finished processing 63 of 63 (100.00%) bins.
+[12/15/2026 03:36:42 PM] INFO: Calculating metadata for 63 bins with 4 threads:
+    Finished processing 1 of 63 (1.59%) bin metadata.    Finished processing 2 of 63 (3.17%) bin metadata.    Finished processing 3 of 63 (4.76%) bin metadata.    Finished processing 4 of 63 (6.35%) bin metadata.    Finished processing 5 of 63 (7.94%) bin metadata.    Finished processing 6 of 63 (9.52%) bin metadata.    Finished processing 7 of 63 (11.11%) bin metadata.    Finished processing 8 of 63 (12.70%) bin metadata.    Finished processing 9 of 63 (14.29%) bin metadata.    Finished processing 10 of 63 (15.87%) bin metadata.    Finished processing 11 of 63 (17.46%) bin metadata.    Finished processing 12 of 63 (19.05%) bin metadata.    Finished processing 13 of 63 (20.63%) bin metadata.    Finished processing 14 of 63 (22.22%) bin metadata.    Finished processing 15 of 63 (23.81%) bin metadata.    Finished processing 16 of 63 (25.40%) bin metadata.    Finished processing 17 of 63 (26.98%) bin metadata.    Finished processing 18 of 63 (28.57%) bin metadata.    Finished processing 19 of 63 (30.16%) bin metadata.    Finished processing 20 of 63 (31.75%) bin metadata.    Finished processing 21 of 63 (33.33%) bin metadata.    Finished processing 22 of 63 (34.92%) bin metadata.    Finished processing 23 of 63 (36.51%) bin metadata.    Finished processing 24 of 63 (38.10%) bin metadata.    Finished processing 25 of 63 (39.68%) bin metadata.    Finished processing 26 of 63 (41.27%) bin metadata.    Finished processing 27 of 63 (42.86%) bin metadata.    Finished processing 28 of 63 (44.44%) bin metadata.    Finished processing 29 of 63 (46.03%) bin metadata.    Finished processing 30 of 63 (47.62%) bin metadata.    Finished processing 31 of 63 (49.21%) bin metadata.    Finished processing 32 of 63 (50.79%) bin metadata.    Finished processing 33 of 63 (52.38%) bin metadata.    Finished processing 34 of 63 (53.97%) bin metadata.    Finished processing 35 of 63 (55.56%) bin metadata.    Finished processing 36 of 63 (57.14%) bin metadata.    Finished processing 37 of 63 (58.73%) bin metadata.    Finished processing 38 of 63 (60.32%) bin metadata.    Finished processing 39 of 63 (61.90%) bin metadata.    Finished processing 40 of 63 (63.49%) bin metadata.    Finished processing 41 of 63 (65.08%) bin metadata.    Finished processing 42 of 63 (66.67%) bin metadata.    Finished processing 43 of 63 (68.25%) bin metadata.    Finished processing 44 of 63 (69.84%) bin metadata.    Finished processing 45 of 63 (71.43%) bin metadata.    Finished processing 46 of 63 (73.02%) bin metadata.    Finished processing 47 of 63 (74.60%) bin metadata.    Finished processing 48 of 63 (76.19%) bin metadata.    Finished processing 49 of 63 (77.78%) bin metadata.    Finished processing 50 of 63 (79.37%) bin metadata.    Finished processing 51 of 63 (80.95%) bin metadata.    Finished processing 52 of 63 (82.54%) bin metadata.    Finished processing 53 of 63 (84.13%) bin metadata.    Finished processing 54 of 63 (85.71%) bin metadata.    Finished processing 55 of 63 (87.30%) bin metadata.    Finished processing 56 of 63 (88.89%) bin metadata.    Finished processing 57 of 63 (90.48%) bin metadata.    Finished processing 58 of 63 (92.06%) bin metadata.    Finished processing 59 of 63 (93.65%) bin metadata.    Finished processing 60 of 63 (95.24%) bin metadata.    Finished processing 61 of 63 (96.83%) bin metadata.    Finished processing 62 of 63 (98.41%) bin metadata.    Finished processing 63 of 63 (100.00%) bin metadata.
+[12/15/2026 03:36:43 PM] INFO: Annotating input genomes with DIAMOND using 4 threads
+[1;33mWarning: This version of DIAMOND is more than 180 days old. It is recommended to always use the latest version.
+[0;39m[12/15/2026 03:42:57 PM] INFO: Processing DIAMOND output
+[12/15/2026 03:42:57 PM] INFO: Predicting completeness and contamination using ML models.
+[12/15/2026 03:43:01 PM] INFO: Parsing all results and constructing final output table.
+[12/15/2026 03:43:01 PM] INFO: CheckM2 finished successfully.
+CHECKM2 min200kb_consensus: 63 of 63 bins scored
+GUNC skipped for min200kb_consensus (no db / failed)
+[12/15/2026 03:43:05 PM] INFO: Running CheckM2 version 1.1.0
+[12/15/2026 03:43:05 PM] INFO: Custom database path provided for predict run. Checking database at ./db_checkm2/CheckM2_database/uniref100.KO.1.dmnd...
+[12/15/2026 03:43:08 PM] INFO: Running quality prediction workflow with 4 threads.
+/tmp/mm/envs/q/lib/python3.12/site-packages/checkm2/../sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator MinMaxScaler from version 1.6.1 when using version 1.10.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[12/15/2026 03:43:08 PM] INFO: Calling genes in 39 bins with 4 threads:
+    Finished processing 1 of 39 (2.56%) bins.    Finished processing 2 of 39 (5.13%) bins.    Finished processing 3 of 39 (7.69%) bins.    Finished processing 4 of 39 (10.26%) bins.    Finished processing 5 of 39 (12.82%) bins.    Finished processing 6 of 39 (15.38%) bins.    Finished processing 7 of 39 (17.95%) bins.    Finished processing 8 of 39 (20.51%) bins.    Finished processing 9 of 39 (23.08%) bins.    Finished processing 10 of 39 (25.64%) bins.    Finished processing 11 of 39 (28.21%) bins.    Finished processing 12 of 39 (30.77%) bins.    Finished processing 13 of 39 (33.33%) bins.    Finished processing 14 of 39 (35.90%) bins.    Finished processing 15 of 39 (38.46%) bins.    Finished processing 16 of 39 (41.03%) bins.    Finished processing 17 of 39 (43.59%) bins.    Finished processing 18 of 39 (46.15%) bins.    Finished processing 19 of 39 (48.72%) bins.    Finished processing 20 of 39 (51.28%) bins.    Finished processing 21 of 39 (53.85%) bins.    Finished processing 22 of 39 (56.41%) bins.    Finished processing 23 of 39 (58.97%) bins.    Finished processing 24 of 39 (61.54%) bins.    Finished processing 25 of 39 (64.10%) bins.    Finished processing 26 of 39 (66.67%) bins.    Finished processing 27 of 39 (69.23%) bins.    Finished processing 28 of 39 (71.79%) bins.    Finished processing 29 of 39 (74.36%) bins.    Finished processing 30 of 39 (76.92%) bins.    Finished processing 31 of 39 (79.49%) bins.    Finished processing 32 of 39 (82.05%) bins.    Finished processing 33 of 39 (84.62%) bins.    Finished processing 34 of 39 (87.18%) bins.    Finished processing 35 of 39 (89.74%) bins.    Finished processing 36 of 39 (92.31%) bins.    Finished processing 37 of 39 (94.87%) bins.    Finished processing 38 of 39 (97.44%) bins.    Finished processing 39 of 39 (100.00%) bins.
+[12/15/2026 03:45:32 PM] INFO: Calculating metadata for 39 bins with 4 threads:
+    Finished processing 1 of 39 (2.56%) bin metadata.    Finished processing 2 of 39 (5.13%) bin metadata.    Finished processing 3 of 39 (7.69%) bin metadata.    Finished processing 4 of 39 (10.26%) bin metadata.    Finished processing 5 of 39 (12.82%) bin metadata.    Finished processing 6 of 39 (15.38%) bin metadata.    Finished processing 7 of 39 (17.95%) bin metadata.    Finished processing 8 of 39 (20.51%) bin metadata.    Finished processing 9 of 39 (23.08%) bin metadata.    Finished processing 10 of 39 (25.64%) bin metadata.    Finished processing 11 of 39 (28.21%) bin metadata.    Finished processing 12 of 39 (30.77%) bin metadata.    Finished processing 13 of 39 (33.33%) bin metadata.    Finished processing 14 of 39 (35.90%) bin metadata.    Finished processing 15 of 39 (38.46%) bin metadata.    Finished processing 16 of 39 (41.03%) bin metadata.    Finished processing 17 of 39 (43.59%) bin metadata.    Finished processing 18 of 39 (46.15%) bin metadata.    Finished processing 19 of 39 (48.72%) bin metadata.    Finished processing 20 of 39 (51.28%) bin metadata.    Finished processing 21 of 39 (53.85%) bin metadata.    Finished processing 22 of 39 (56.41%) bin metadata.    Finished processing 23 of 39 (58.97%) bin metadata.    Finished processing 24 of 39 (61.54%) bin metadata.    Finished processing 25 of 39 (64.10%) bin metadata.    Finished processing 26 of 39 (66.67%) bin metadata.    Finished processing 27 of 39 (69.23%) bin metadata.    Finished processing 28 of 39 (71.79%) bin metadata.    Finished processing 29 of 39 (74.36%) bin metadata.    Finished processing 30 of 39 (76.92%) bin metadata.    Finished processing 31 of 39 (79.49%) bin metadata.    Finished processing 32 of 39 (82.05%) bin metadata.    Finished processing 33 of 39 (84.62%) bin metadata.    Finished processing 34 of 39 (87.18%) bin metadata.    Finished processing 35 of 39 (89.74%) bin metadata.    Finished processing 36 of 39 (92.31%) bin metadata.    Finished processing 37 of 39 (94.87%) bin metadata.    Finished processing 38 of 39 (97.44%) bin metadata.    Finished processing 39 of 39 (100.00%) bin metadata.
+[12/15/2026 03:45:33 PM] INFO: Annotating input genomes with DIAMOND using 4 threads
+[1;33mWarning: This version of DIAMOND is more than 180 days old. It is recommended to always use the latest version.
+[0;39m[12/15/2026 03:51:41 PM] INFO: Processing DIAMOND output
+[12/15/2026 03:51:41 PM] INFO: Predicting completeness and contamination using ML models.
+[12/15/2026 03:51:46 PM] INFO: Parsing all results and constructing final output table.
+[12/15/2026 03:51:46 PM] INFO: CheckM2 finished successfully.
+CHECKM2 min200kb_maxbin: 39 of 39 bins scored
+GUNC skipped for min200kb_maxbin (no db / failed)
+[12/15/2026 03:51:49 PM] INFO: Running CheckM2 version 1.1.0
+[12/15/2026 03:51:49 PM] INFO: Custom database path provided for predict run. Checking database at ./db_checkm2/CheckM2_database/uniref100.KO.1.dmnd...
+[12/15/2026 03:51:52 PM] INFO: Running quality prediction workflow with 4 threads.
+/tmp/mm/envs/q/lib/python3.12/site-packages/checkm2/../sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator MinMaxScaler from version 1.6.1 when using version 1.10.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[12/15/2026 03:51:53 PM] INFO: Calling genes in 40 bins with 4 threads:
+    Finished processing 1 of 40 (2.50%) bins.    Finished processing 2 of 40 (5.00%) bins.    Finished processing 3 of 40 (7.50%) bins.    Finished processing 4 of 40 (10.00%) bins.    Finished processing 5 of 40 (12.50%) bins.    Finished processing 6 of 40 (15.00%) bins.    Finished processing 7 of 40 (17.50%) bins.    Finished processing 8 of 40 (20.00%) bins.    Finished processing 9 of 40 (22.50%) bins.    Finished processing 10 of 40 (25.00%) bins.    Finished processing 11 of 40 (27.50%) bins.    Finished processing 12 of 40 (30.00%) bins.    Finished processing 13 of 40 (32.50%) bins.    Finished processing 14 of 40 (35.00%) bins.    Finished processing 15 of 40 (37.50%) bins.    Finished processing 16 of 40 (40.00%) bins.    Finished processing 17 of 40 (42.50%) bins.    Finished processing 18 of 40 (45.00%) bins.    Finished processing 19 of 40 (47.50%) bins.    Finished processing 20 of 40 (50.00%) bins.    Finished processing 21 of 40 (52.50%) bins.    Finished processing 22 of 40 (55.00%) bins.    Finished processing 23 of 40 (57.50%) bins.    Finished processing 24 of 40 (60.00%) bins.    Finished processing 25 of 40 (62.50%) bins.    Finished processing 26 of 40 (65.00%) bins.    Finished processing 27 of 40 (67.50%) bins.    Finished processing 28 of 40 (70.00%) bins.    Finished processing 29 of 40 (72.50%) bins.    Finished processing 30 of 40 (75.00%) bins.    Finished processing 31 of 40 (77.50%) bins.    Finished processing 32 of 40 (80.00%) bins.    Finished processing 33 of 40 (82.50%) bins.    Finished processing 34 of 40 (85.00%) bins.    Finished processing 35 of 40 (87.50%) bins.    Finished processing 36 of 40 (90.00%) bins.    Finished processing 37 of 40 (92.50%) bins.    Finished processing 38 of 40 (95.00%) bins.    Finished processing 39 of 40 (97.50%) bins.    Finished processing 40 of 40 (100.00%) bins.
+[12/15/2026 03:54:26 PM] INFO: Calculating metadata for 40 bins with 4 threads:
+    Finished processing 1 of 40 (2.50%) bin metadata.    Finished processing 2 of 40 (5.00%) bin metadata.    Finished processing 3 of 40 (7.50%) bin metadata.    Finished processing 4 of 40 (10.00%) bin metadata.    Finished processing 5 of 40 (12.50%) bin metadata.    Finished processing 6 of 40 (15.00%) bin metadata.    Finished processing 7 of 40 (17.50%) bin metadata.    Finished processing 8 of 40 (20.00%) bin metadata.    Finished processing 9 of 40 (22.50%) bin metadata.    Finished processing 10 of 40 (25.00%) bin metadata.    Finished processing 11 of 40 (27.50%) bin metadata.    Finished processing 12 of 40 (30.00%) bin metadata.    Finished processing 13 of 40 (32.50%) bin metadata.    Finished processing 14 of 40 (35.00%) bin metadata.    Finished processing 15 of 40 (37.50%) bin metadata.    Finished processing 16 of 40 (40.00%) bin metadata.    Finished processing 17 of 40 (42.50%) bin metadata.    Finished processing 18 of 40 (45.00%) bin metadata.    Finished processing 19 of 40 (47.50%) bin metadata.    Finished processing 20 of 40 (50.00%) bin metadata.    Finished processing 21 of 40 (52.50%) bin metadata.    Finished processing 22 of 40 (55.00%) bin metadata.    Finished processing 23 of 40 (57.50%) bin metadata.    Finished processing 24 of 40 (60.00%) bin metadata.    Finished processing 25 of 40 (62.50%) bin metadata.    Finished processing 26 of 40 (65.00%) bin metadata.    Finished processing 27 of 40 (67.50%) bin metadata.    Finished processing 28 of 40 (70.00%) bin metadata.    Finished processing 29 of 40 (72.50%) bin metadata.    Finished processing 30 of 40 (75.00%) bin metadata.    Finished processing 31 of 40 (77.50%) bin metadata.    Finished processing 32 of 40 (80.00%) bin metadata.    Finished processing 33 of 40 (82.50%) bin metadata.    Finished processing 34 of 40 (85.00%) bin metadata.    Finished processing 35 of 40 (87.50%) bin metadata.    Finished processing 36 of 40 (90.00%) bin metadata.    Finished processing 37 of 40 (92.50%) bin metadata.    Finished processing 38 of 40 (95.00%) bin metadata.    Finished processing 39 of 40 (97.50%) bin metadata.    Finished processing 40 of 40 (100.00%) bin metadata.
+[12/15/2026 03:54:26 PM] INFO: Annotating input genomes with DIAMOND using 4 threads
+[1;33mWarning: This version of DIAMOND is more than 180 days old. It is recommended to always use the latest version.
+[0;39m[12/15/2026 04:00:20 PM] INFO: Processing DIAMOND output
+[12/15/2026 04:00:21 PM] INFO: Predicting completeness and contamination using ML models.
+[12/15/2026 04:00:25 PM] INFO: Parsing all results and constructing final output table.
+[12/15/2026 04:00:25 PM] INFO: CheckM2 finished successfully.
+CHECKM2 min200kb_metabat: 40 of 40 bins scored
+GUNC skipped for min200kb_metabat (no db / failed)
+[12/15/2026 04:00:29 PM] INFO: Running CheckM2 version 1.1.0
+[12/15/2026 04:00:29 PM] INFO: Custom database path provided for predict run. Checking database at ./db_checkm2/CheckM2_database/uniref100.KO.1.dmnd...
+[12/15/2026 04:00:32 PM] INFO: Running quality prediction workflow with 4 threads.
+/tmp/mm/envs/q/lib/python3.12/site-packages/checkm2/../sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator MinMaxScaler from version 1.6.1 when using version 1.10.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[12/15/2026 04:00:32 PM] INFO: Calling genes in 19 bins with 4 threads:
+    Finished processing 1 of 19 (5.26%) bins.    Finished processing 2 of 19 (10.53%) bins.    Finished processing 3 of 19 (15.79%) bins.    Finished processing 4 of 19 (21.05%) bins.    Finished processing 5 of 19 (26.32%) bins.    Finished processing 6 of 19 (31.58%) bins.    Finished processing 7 of 19 (36.84%) bins.    Finished processing 8 of 19 (42.11%) bins.    Finished processing 9 of 19 (47.37%) bins.    Finished processing 10 of 19 (52.63%) bins.    Finished processing 11 of 19 (57.89%) bins.    Finished processing 12 of 19 (63.16%) bins.    Finished processing 13 of 19 (68.42%) bins.    Finished processing 14 of 19 (73.68%) bins.    Finished processing 15 of 19 (78.95%) bins.    Finished processing 16 of 19 (84.21%) bins.    Finished processing 17 of 19 (89.47%) bins.    Finished processing 18 of 19 (94.74%) bins.    Finished processing 19 of 19 (100.00%) bins.
+[12/15/2026 04:01:31 PM] INFO: Calculating metadata for 19 bins with 4 threads:
+    Finished processing 1 of 19 (5.26%) bin metadata.    Finished processing 2 of 19 (10.53%) bin metadata.    Finished processing 3 of 19 (15.79%) bin metadata.    Finished processing 4 of 19 (21.05%) bin metadata.    Finished processing 5 of 19 (26.32%) bin metadata.    Finished processing 6 of 19 (31.58%) bin metadata.    Finished processing 7 of 19 (36.84%) bin metadata.    Finished processing 8 of 19 (42.11%) bin metadata.    Finished processing 9 of 19 (47.37%) bin metadata.    Finished processing 10 of 19 (52.63%) bin metadata.    Finished processing 11 of 19 (57.89%) bin metadata.    Finished processing 12 of 19 (63.16%) bin metadata.    Finished processing 13 of 19 (68.42%) bin metadata.    Finished processing 14 of 19 (73.68%) bin metadata.    Finished processing 15 of 19 (78.95%) bin metadata.    Finished processing 16 of 19 (84.21%) bin metadata.    Finished processing 17 of 19 (89.47%) bin metadata.    Finished processing 18 of 19 (94.74%) bin metadata.    Finished processing 19 of 19 (100.00%) bin metadata.
+[12/15/2026 04:01:32 PM] INFO: Annotating input genomes with DIAMOND using 4 threads
+[1;33mWarning: This version of DIAMOND is more than 180 days old. It is recommended to always use the latest version.
+[0;39m[12/15/2026 04:04:39 PM] INFO: Processing DIAMOND output
+[12/15/2026 04:04:39 PM] INFO: Predicting completeness and contamination using ML models.
+[12/15/2026 04:04:43 PM] INFO: Parsing all results and constructing final output table.
+[12/15/2026 04:04:43 PM] INFO: CheckM2 finished successfully.
+CHECKM2 min200kb_vamb: 19 of 19 bins scored
+GUNC skipped for min200kb_vamb (no db / failed)
+[16:04:44] INFO     Program started                                   main.py:63
+           INFO     Command line: /tmp/mm/envs/q/bin/binette -d       main.py:64
+                    results/real/ERR13958310/bins/min200kb_metabat -d           
+                    results/real/ERR13958310/bins/min200kb_maxbin -d            
+                    results/real/ERR13958310/bins/min200kb_vamb -c              
+                    data/assemblies/ERR13958310_1500/final.contigs.fa           
+                    --checkm2_db                                                
+                    ./db_checkm2/CheckM2_database/uniref100.KO.1.dmnd           
+                    -o results/real/ERR13958310/quality/binette -t 4            
+           INFO     Parsing bin directories                      pipeline.py:130
+           INFO     Processing 3 bin sets                        pipeline.py:146
+           INFO       min200kb_maxbin - 39 bins                  pipeline.py:148
+           INFO       min200kb_metabat - 40 bins                 pipeline.py:148
+           INFO       min200kb_vamb - 19 bins                    pipeline.py:148
+           INFO     Found 19282 contigs in input bins            pipeline.py:151
+           INFO     Parsing contig fasta file                    pipeline.py:159
+                    'data/assemblies/ERR13958310_1500/final.cont                
+                    igs.fa' to retrieve contig lengths                          
+           INFO     No intermediate results from a previous run   pipeline.py:67
+                    to resume from: starting from scratch                       
+           INFO     Loading 19282 contigs from                   pipeline.py:383
+                    'data/assemblies/ERR13958310_1500/final.cont                
+                    igs.fa'                                                     
+           INFO     Predicting CDS sequences with Pyrodigal using 4    cds.py:46
+                    threads                                                     
+[16:05:46] INFO     Writing predicted protein sequences                cds.py:99
+[16:05:53] INFO     Coding density will be computed from         pipeline.py:406
+                    identified genes                                            
+           INFO     Running diamond                               diamond.py:142
+           INFO     Command: diamond blastp --outfmt 6            diamond.py:143
+                    --max-target-seqs 1 --query                                 
+                    results/real/ERR13958310/quality/binette/temp               
+                    orary_files/assembly_proteins.faa.gz -o                     
+                    results/real/ERR13958310/quality/binette/temp               
+                    orary_files/partial_diamond_result.tsv.gz                   
+                    --threads 4 --db                                            
+                    db_checkm2/CheckM2_database/uniref100.KO.1.dm               
+                    nd --compress 1 --query-cover 80                            
+                    --subject-cover 80 --id 30 --evalue 1e-05                   
+                    --block-size 2 2>                                           
+                    results/real/ERR13958310/quality/binette/temp               
+                    orary_files/diamond_result.log                              
+[0;39m[16:12:06] INFO     Finished running DIAMOND                      diamond.py:153
+           INFO     Parsing diamond results                      pipeline.py:452
+[16:12:09] INFO     Computing CDS metadata                       pipeline.py:545
+           INFO     Collecting contig amino acid composition using 4  cds.py:211
+                    threads                                                     
+[16:12:12] INFO     Calculating amino acid composition in parallel    cds.py:219
+           INFO     Calculating total amino acid length in parallel   cds.py:225
+           INFO     Adding size and assessing quality of input   pipeline.py:568
+                    bins                                                        
+           INFO     Assessing bin quality for 97 bins using 4 bin_quality.py:725
+                    threads                                                     
+/tmp/mm/envs/q/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator MinMaxScaler from version 1.6.1 when using version 1.10.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+Assessing bin quality ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+[16:12:17] INFO     Writing original input bin metrics to        pipeline.py:584
+                    directory                                                   
+                    'results/real/ERR13958310/quality/binette/in                
+                    put_bins_quality_reports'                                   
+           INFO     Creating intermediate bins                   pipeline.py:604
+           INFO     Assessing intermediate bin quality using  bin_quality.py:784
+                    4 threads                                                   
+           INFO     Making bin graph                          bin_manager.py:586
+           INFO     Creating union, difference, and           bin_manager.py:589
+                    intersection bins                                           
+           INFO     Intermediate bins filtered by minimum     bin_manager.py:594
+                    length of 200000 and maximum length of                      
+                    10000000.                                                   
+           INFO     Intersection: 50 bins created, 108        bin_manager.py:654
+                    discarded due to size constraints.                          
+           INFO     Symmetric Difference: 444 bins created,   bin_manager.py:654
+                    123 discarded due to size constraints.                      
+           INFO     Union: 131 bins created, 0 discarded due  bin_manager.py:654
+                    to size constraints.                                        
+           INFO     625 new bins created from 97 input bins.  bin_manager.py:658
+/tmp/mm/envs/q/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator MinMaxScaler from version 1.6.1 when using version 1.10.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+Assessing intermediate bin quality ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   
+[16:12:21] INFO     625 intermediate bins assessed, 346 with  bin_quality.py:820
+                    completeness >= 40 and contamination <=                     
+                    10 kept for bin selection                                   
+           INFO     Selecting best bins                       bin_manager.py:460
+           INFO     Filtering bins: only bins with            bin_manager.py:462
+                    completeness >= 40 and contamination <=                     
+                    10                                                          
+           INFO     Sorting bins                              bin_manager.py:470
+           INFO     Selecting bins                            bin_manager.py:473
+           INFO     Selected 28 bins                          bin_manager.py:485
+           INFO     Writing selected bins information to         pipeline.py:670
+                    'results/real/ERR13958310/quality/binette/fi                
+                    nal_bins_quality_reports.tsv'                               
+           INFO     Writing contig2bin table to                io_manager.py:357
+                    'results/real/ERR13958310/quality/binette/                  
+                    final_contig_to_bin.tsv'                                    
+           INFO     Writing selected bins FASTA files to         pipeline.py:680
+                    'results/real/ERR13958310/quality/binette/fi                
+                    nal_bins'                                                   
+           INFO     14/28 selected bins have high quality     bin_quality.py:873
+                    (completeness >= 90 and contamination <=                    
+                    5)                                                          
+                      method  bins  HQ  MQ  mean_completeness  mean_contamination
+          min200kb_consensus    63  10  16              44.10                4.80
+  min200kb_confidence_guided    63  10  13              41.30                2.99
+               min200kb_vamb    19  10   2              70.65                5.56
+            min200kb_metabat    40   9  16              63.35                6.43
+min200kb_adaptive_refinement    28   9  11              66.90                1.44
+             min200kb_maxbin    39   9  10              73.84                8.34

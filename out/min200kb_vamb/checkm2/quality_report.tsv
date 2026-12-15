@@ -1,0 +1,20 @@
+Name	Completeness	Contamination	Completeness_Model_Used	Translation_Table_Used	Coding_Density	Contig_N50	Average_Gene_Length	Genome_Size	GC_Content	Total_Coding_Sequences	Total_Contigs	Max_Contig_Length	Additional_Notes
+vamb_bin_1	100.0	0.23	Neural Network (Specific Model)	11	0.897	320440	360.2679055361982	3109964	0.59	2583	25	502181	None
+vamb_bin_10	91.77	0.08	Neural Network (Specific Model)	11	0.914	30987	288.04059216809935	1975905	0.34	2094	94	91523	None
+vamb_bin_11571	27.32	0.04	Neural Network (Specific Model)	11	0.889	8319	282.25051759834366	459229	0.25	483	57	42381	None
+vamb_bin_11846	30.83	0.61	Neural Network (Specific Model)	11	0.87	18269	311.5995145631068	884714	0.58	824	53	57303	None
+vamb_bin_11848	20.16	0.17	Neural Network (Specific Model)	11	0.871	28829	328.9410681399632	614538	0.42	543	23	50331	None
+vamb_bin_11929	7.63	0.01	Neural Network (Specific Model)	11	0.847	13390	333.515306122449	231078	0.57	196	19	18173	None
+vamb_bin_2	99.93	1.25	Neural Network (Specific Model)	11	0.86	129150	317.69137055837564	2180556	0.37	1970	24	415928	None
+vamb_bin_3	97.05	0.01	Gradient Boost (General Model)	11	0.896	144053	315.5759527643586	1964502	0.45	1863	25	346350	None
+vamb_bin_30	98.69	79.82	Gradient Boost (General Model)	11	0.908	90245	296.8695502917954	2850339	0.29	2913	43	330263	None
+vamb_bin_4	99.98	1.6	Neural Network (Specific Model)	11	0.878	162755	311.3168168168168	2122862	0.41	1998	21	332824	None
+vamb_bin_5	100.0	0.22	Neural Network (Specific Model)	11	0.874	64804	326.3515490533563	2601108	0.45	2324	59	210674	None
+vamb_bin_6	99.71	0.15	Neural Network (Specific Model)	11	0.902	65281	302.53462441314554	1712797	0.31	1704	43	174281	None
+vamb_bin_7	5.21	0.0	Neural Network (Specific Model)	11	0.907	150855	326.83011583011586	279441	0.41	259	2	150855	None
+vamb_bin_8	89.65	0.41	Neural Network (Specific Model)	11	0.892	47194	323.3995753715499	2558298	0.42	2355	81	135977	None
+vamb_bin_809	58.08	0.17	Neural Network (Specific Model)	11	0.895	25542	333.5556179775281	1985926	0.47	1780	100	61904	None
+vamb_bin_811	96.84	2.55	Neural Network (Specific Model)	11	0.896	53565	349.26795580110496	4228050	0.42	3620	114	248111	None
+vamb_bin_8642	27.14	17.03	Neural Network (Specific Model)	11	0.861	15693	256.44230041619375	2351755	0.44	2643	259	121572	None
+vamb_bin_96	94.12	0.18	Gradient Boost (General Model)	11	0.884	61533	339.1221579961464	2981677	0.48	2595	68	136004	None
+vamb_bin_97	98.18	1.03	Gradient Boost (General Model)	11	0.889	23160	319.42136279926336	2919984	0.58	2715	147	160297	None

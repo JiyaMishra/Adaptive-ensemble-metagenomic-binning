@@ -1,0 +1,7 @@
+method,bins,HQ,MQ,mean_completeness,mean_contamination
+min200kb_consensus,63,10,16,44.1,4.8
+min200kb_confidence_guided,63,10,13,41.3,2.99
+min200kb_vamb,19,10,2,70.65,5.56
+min200kb_metabat,40,9,16,63.35,6.43
+min200kb_adaptive_refinement,28,9,11,66.9,1.44
+min200kb_maxbin,39,9,10,73.84,8.34
